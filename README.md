@@ -21,6 +21,21 @@ Abre `index.html` en el navegador. No hay que instalar ni compilar nada.
 
 En móvil aparecen controles táctiles. Hay tres partidas, que se guardan en el navegador. Las teclas, el volumen, el temblor y la dificultad se cambian en las opciones.
 
+## Votos
+
+Al empezar (y después, en los velatorios, si consigues el recibo del Acreedor) eliges cómo pelea la plañidera:
+
+- **Plañidera**: espada, equilibrada.
+- **Penitente**: mandoble lento y largo; los golpes flojos no la interrumpen mientras ataca.
+- **Saetera**: lanza; plegarias baratas y en abanico.
+- **Tornera**: navaja muy rápida que devuelve vida.
+
+Rodar justo cuando te van a dar cuenta como esquiva perfecta: ralentiza el tiempo y da duelo. En Opciones, «Ver cajas de golpe» enseña dónde pega y dónde recibe cada uno.
+
+## Arte de terceros
+
+El camposanto, el convento y sus enemigos usan los packs GothicVania de Luis Zuno (ansimuz), CC0. Detalle y enlaces en `img/CREDITOS.txt`. El resto del arte se dibuja con código.
+
 ## Código
 
 | Archivo | Contenido |
@@ -42,3 +57,5 @@ En móvil aparecen controles táctiles. Hay tres partidas, que se guardan en el 
 Para añadir una sala, copia una entrada de `ROOMS` en `js/world.js` y ejecuta `node pruebas/recorrido.js`, que recorre cada sala con el salto real y con uno más torpe y comprueba que todo se puede alcanzar. `pruebas/sistemas.js` y `pruebas/partida.js` comprueban el combate, los menús y una partida completa.
 
 Tipografías Grenze y Grenze Gotisch, con licencia SIL Open Font (`fonts/OFL.txt`).
+
+`node pruebas/combate.js` comprueba que cada golpe llega hasta donde llega el dibujo y que los botones adelantados no se pierden. `js/gotica.js` carga las imágenes de `img/`.

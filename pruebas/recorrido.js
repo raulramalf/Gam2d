@@ -16,7 +16,7 @@ const N={},D={tacon:1},DR={tacon:1,roto:1};
 const CASOS=[['camino',5,15,N,['plaza'],[]],['camino',5,15,D,['plaza','salinas'],[]],
 ['salinas',107,15,D,['camino','aljibe'],[]],['salinas',2,15,D,['camino','aljibe'],[]],['aljibe',81,24,D,['salinas','boda'],[]],['aljibe',2,24,D,['salinas','boda'],[]],['boda',33,15,D,['aljibe'],[]],
 ['plaza',2,20,N,['camino','calle','osario'],['item:dolor@17']],['plaza',2,20,D,['calle','osario'],[]],
-['calle',2,22,N,['plaza','ermita'],['item:cuenta:diente@65']],['calle',89,22,N,['plaza'],['item:cuenta:diente@65']],['calle',2,22,D,['ermita'],[]],['ermita',2,15,N,['calle'],[]],
+['calle',2,22,N,['plaza','ermita'],['item:cuenta:diente@65']],['calle',89,22,N,['plaza'],['item:cuenta:diente@65']],['calle',2,22,D,['ermita'],[]],['ermita',2,15,N,['calle'],[]],['ermita',2,15,D,['calle','camposanto'],[]],['camposanto',2,15,D,['ermita','convento'],[]],['camposanto',93,15,D,['ermita','convento'],[]],['convento',2,22,D,['camposanto','capilla'],[]],['convento',81,22,D,['camposanto','capilla'],[]],['capilla',2,15,D,['convento'],[]],
 ['osario',38,5,N,['plaza','cripta'],['item:cuenta:acacia@5']],['osario',38,5,DR,['plaza','cripta','luto'],[]],['osario',80,32,D,['plaza'],[]],['cripta',2,15,D,['osario'],[]],['cripta',60,15,D,['osario'],[]],['luto',6,5,D,['osario'],[]],
 ['nave',4,22,D,['torre'],[]],['nave',93,22,D,['torre'],[]],['torre',2,66,D,['nave'],[]],['torre',20,12,D,['nave'],[]]];
 // Cada caso se juega dos veces: con el salto real (nada debe alcanzarse antes de tiempo)

@@ -61,33 +61,27 @@ const veste = (cA, cM, k = 1) => (P, L, j, b) => { const r = b ? cA.slice(0, -1)
 // ───── La plañidera
 SK.hero = {
   w: 128, h: 108, ox: 60, oy: 94, th: 10.5, sh: 11.5, tor: 15.5, ua: 7.8, fa: 7.6, nk: 5, sw: 2,
-  arm(P, L, j, b) {
-    const r = b ? C.cloth.slice(0, 5) : C.cloth, g = b ? C.steel.slice(0, 4) : C.steel; P.lim(L[0], L[1], [[0, 3, 3], [.3, 3.1, 2.8], [.7, 2, 2], [1, 1.7, 1.7]], r, (t, n) => Math.sin(t * 13 + n * 2) * .07); P.lim(L[1], L[2], esc(AN_.ante, .95), r);
-    P.lim(L[1].map((v, i) => lerp(v, L[2][i], .35)), L[1].map((v, i) => lerp(v, L[2][i], .92)), [[0, 2.1, 2.1], [1, 1.6, 1.6]], g); const m = L[1].map((v, i) => lerp(v, L[2][i], .6)); P.dot(...m, C.gold[4]); for (const t of [.42, .78]) { const e = L[1].map((v, i) => lerp(v, L[2][i], t)); P.ell(...e, .7, .7, C.gold); } for (let i = 0; i < 4; i++) { const e = L[1].map((v, q) => lerp(v, L[2][q], .95)); P.dot(e[0] - 1.4 + i, e[1] + (i & 1) * .6, C.porc[4]); } P.ell(...L[1], 1.5, 1.5, g); mano(P, L[2], 0, b ? C.skin.slice(0, 5) : C.skin, .8);
+  arm(P, L, j, b) { // hombro descubierto, brazal y guante largo
+    const r = b ? C.cloth.slice(0, 5) : C.cloth, g = b ? C.steel.slice(0, 4) : C.steel, s = b ? C.skin.slice(0, 5) : C.skin, en = (t, q = 1) => L[q].map((v, i) => lerp(v, L[q + 1][i], t)); P.lim(L[0], L[1], [[0, 2.1, 2.1], [.25, 2.3, 2], [.7, 1.6, 1.7], [1, 1.4, 1.5]], s); P.lim(en(.52, 0), en(.62, 0), [[0, 1.9, 1.9], [1, 1.9, 1.9]], C.red);
+    P.lim(L[0], en(.22, 0), [[0, 2.7, 2.7], [1, 2.5, 2.5]], g); P.ink([[L[0][0] - 2, L[0][1] + 1.6], [L[0][0] + 2, L[0][1] + 1.8]], C.gold[4]); P.lim(L[1], L[2], esc(AN_.ante, .84), r); P.lim(en(.3), en(.92), [[0, 1.8, 1.8], [1, 1.4, 1.4]], g); for (const t of [.36, .82]) P.ell(...en(t), .7, .7, C.gold); mano(P, L[2], 0, r, .76);
   },
-  leg(P, L, j, b) { const r = b ? C.cloth.slice(0, 4) : C.cloth.slice(0, 5), q = b ? C.boot.slice(0, 4) : C.boot; P.lim(L[0], L[1], esc(AN_.muslo, .92), r); P.lim(L[1], L[2], esc(AN_.pierna, .95), q); const f = (t, o) => { const a = L[1], c = L[2], d = Math.hypot(c[0] - a[0], c[1] - a[1]); return [lerp(a[0], c[0], t) + (c[1] - a[1]) / d * o, lerp(a[1], c[1], t) - (c[0] - a[0]) / d * o]; }; P.ink([f(.1, -2.2), f(.12, 2.2)], C.gold[3]); for (let i = 0; i < 5; i++) P.ink([f(.25 + i * .14, .3), f(.32 + i * .14, 1.4)], C.sack[4]); pie(P, L, q, .92, { suelo: L.suelo }); },
+  leg(P, L, j, b) { // malla ceñida, liga y bota alta con rodillera
+    const r = b ? C.cloth.slice(0, 4) : C.cloth.slice(0, 5), q = b ? C.boot.slice(0, 4) : C.boot, g = b ? C.steel.slice(0, 4) : C.steel, en = (n, t) => L[n].map((v, i) => lerp(v, L[n + 1][i], t)); P.lim(L[0], L[1], esc(AN_.muslo, .84), r); P.lim(L[1], L[2], esc(AN_.pierna, .84), q); P.lim(en(0, .74), L[1], [[0, 2.5, 2.4], [1, 2.2, 2.1]], q); P.lim(en(0, .7), en(0, .76), [[0, 2.7, 2.6], [1, 2.7, 2.6]], C.gold);
+    P.lim(en(0, .36), en(0, .42), [[0, 2.9, 2.8], [1, 2.8, 2.7]], C.red); P.ell(...L[1], 1.9, 2, g); P.dot(L[1][0] + .4, L[1][1] - .4, C.gold[4]); const f = (t, o) => { const a = L[1], c = L[2], d = Math.hypot(c[0] - a[0], c[1] - a[1]); return [lerp(a[0], c[0], t) + (c[1] - a[1]) / d * o, lerp(a[1], c[1], t) - (c[0] - a[0]) / d * o]; }; for (let i = 0; i < 5; i++) P.ink([f(.3 + i * .13, .2), f(.36 + i * .13, 1.2)], C.sack[4]); pie(P, L, q, .86, { suelo: L.suelo });
+  },
   back(P, j, p) {
     const s = p.sway || 0, H = j.H, T = j.T; // mantilla larga de encaje
-    const v = [H(-1, -9), H(-5.5, -5), H(-6.5, 2), [...T(-7 - s * .5, -10)], [T(-9, -4)[0] - s * .9, T(-9, -4)[1] - s * .15], [T(-11, 5)[0] - s * 1.5, T(-11, 5)[1] - s * .6], [T(-5, 5)[0] - s * 1.1, T(-5, 5)[1] - s * .3], T(-2, -4), T(1, -12), H(1, 0)];
+    const v = [H(-1, -9), H(-5.5, -5), H(-6.2, 2), [...T(-5.8 - s * .5, -11)], [T(-7, -7)[0] - s * .9, T(-7, -7)[1] - s * .15], [T(-8, -1)[0] - s * 1.6, T(-8, -1)[1] - s * .6], [T(-4.4, -1.6)[0] - s * 1.1, T(-4.4, -1.6)[1] - s * .3], T(-2, -7), T(1, -12), H(1, 0)];
     P.poly(smooth(v), C.veil, folds(4, .34, s * .06)); const e = smooth(v).slice(12, 27); e.forEach((q, i) => { if (i % 2) P.dot(q[0] + .4, q[1] - .6, C.veil[4]); }); P.ink(e, C.veil[3]);
   },
-  skirt(P, j, p) {
-    const s = p.sway || 0, q = falda(j, 18, 3.6, s * .5); P.poly(smooth(q), C.cloth, folds(6, .5, s * .03)); orla(P, q, C.gold[4], C.gold[2]);
-    P.atop = true; for (let i = 0; i < 6; i++) { const t = (i + .5) / 6, x = lerp(q[7][0] + 1, q[4][0] - 1, t), y = lerp(q[7][1], q[4][1], t) - 4.2 - (i & 1) * .7; for (let a = 0; a < 4; a++) P.dot(...dirA(x, y, a * 90, .8), C.gold[3]); P.dot(x, y, C.red[4]); P.ink([[x, y + 1.2], [x + .6, y + 2]], C.gold[2]); } P.atop = false;
-    // sobrefalda abierta
-    const o = falda(j, 11, 2.2, s * .75, 4.3); o[3] = j.T(4.6, 3); o[4] = j.T(3.5, 6); o[5] = j.T(1, 8.5); P.poly(smooth(o), C.veil, folds(4, .4, .3)); P.ink(smooth(o).slice(12, 30), C.red[3]);
+  skirt(P, j, p) { // faldón corto, abierto por delante
+    const s = p.sway || 0, q = falda(j, 5.5, 1.2, s * .3, 4.2); P.poly(smooth(q), C.cloth, folds(4, .4, s * .03)); orla(P, q, C.gold[4], C.gold[2]); const T = j.T, c = smooth([T(1.2, -2), T(-3.8, -2.4), [T(-6.4, 4)[0] - s * .7, T(-6.4, 4)[1] - s * .2], [T(-8.4, 10)[0] - s * 1.5, T(-8.4, 10)[1] - s * .7], [T(-4.6, 10.6)[0] - s * 1.1, T(-4.6, 10.6)[1] - s * .4], T(-1.4, 4)]); P.poly(c, C.red, folds(3, .5, s * .05)); P.ink(c.slice(10, 28), C.gold[3]);
   },
-  torso(P, j) {
-    const T = j.T; shape(P, T, [[-3, -1], [-2.6, -5.5], [-3.9, -10], [-3.6, -14], [-1, -15.8], [2, -15.4], [4, -13], [4.9, -10.4], [3.6, -7.4], [2.7, -5], [3.5, -1]], C.cloth);
-    P.poly([T(-2.6, -8.6), T(3.8, -8), T(2.7, -4.8), T(3.4, -2.4), T(-3, -2.4), T(-2.5, -5.4)], C.red, (u, v) => lit((u - .5) * 1.7, 0, .7) - .06); for (let i = 0; i < 4; i++) { P.ink([T(.2, -7.6 + i * 1.4), T(2.6, -7 + i * 1.4)], C.gold[4]); P.ink([T(2.6, -7.6 + i * 1.4), T(.2, -7 + i * 1.4)], C.gold[2]); } P.ink([T(-2.7, -8.7), T(4, -8.1)], C.gold[4]);
-    P.poly(smooth([T(-4, -2.8), T(3.6, -3), T(4, -.4), T(-4, .2)]), C.red, (u, v) => .75 - u * .5 - v * .3 + (Math.abs(v - .5) < .1 ? .2 : 0));
-    // rosario en la cadera
-    for (let i = 0; i < 9; i++) { const q = T(2.4 + Math.sin(i / 8 * 3.1) * 2.4, -.4 + i * .95); P.dot(...q, C.wax[i % 3 ? 3 : 4]); P.dot(q[0], q[1] + .5, C.wax[1]); } const c = T(2.5, 8.8); P.ink([[c[0], c[1] - .8], [c[0], c[1] + 2.4]], C.gold[4]); P.ink([[c[0] - 1, c[1]], [c[0] + 1, c[1]]], C.gold[4]);
-    // cuello y gorguera
-    P.lim(T(.4, -14.6), j.H(.2, 2.6), [[0, 1.7, 1.7], [1, 1.5, 1.6]], C.skin, -.18); shape(P, T, [[-2.6, -14.2], [-.6, -16.4], [2.4, -16], [3.6, -14], [.6, -12.9]], C.porc, folds(5, .5)); P.dot(...T(2.2, -13.4), C.red[4]); P.dot(...T(2.2, -12.9), C.red[2]);
-  },
-  over(P, j, p) { // esclavina de encaje sobre el hombro
-    const T = j.T, s = (p.sway || 0) * .15; const e = [[-3.9, -14.6], [-1.2, -15.6], [1.2, -14.8], [1.9, -11.6], [.3, -9.4], [-2.4, -9 + s * .3], [-5 - s, -10], [-5, -12.6]]; if (p.aF[0] < 100) { shape(P, T, e, C.veil, folds(5, .4)); smooth(e.map(q => T(...q))).slice(12, 26).forEach((q, i) => i % 2 && P.dot(...q, C.gold[3])); }
+  torso(P, j) { // corpiño ceñido con placa, escote cerrado y gargantilla
+    const T = j.T; shape(P, T, [[-2.8, -1], [-2.1, -5.2], [-3, -9.4], [-3.2, -13.6], [-1, -15.6], [2, -15.2], [3.6, -13], [4.5, -10.6], [3.3, -7.6], [2.2, -5], [3.1, -1]], C.skin); shape(P, T, [[-2.8, -.6], [-2.2, -5.2], [-3.1, -9.4], [-3.2, -12.6], [.4, -13.4], [3.7, -12.8], [4.7, -10.6], [3.4, -7.4], [2.3, -5], [3.2, -.6]], C.cloth);
+    P.poly([T(-2.3, -8.4), T(3.5, -7.8), T(2.4, -4.8), T(3, -2.2), T(-2.7, -2.2), T(-2.1, -5.2)], C.red, (u, v) => lit((u - .5) * 1.7, 0, .7) - .06); for (let i = 0; i < 4; i++) { P.ink([T(.2, -7.4 + i * 1.4), T(2.3, -6.8 + i * 1.4)], C.gold[4]); P.ink([T(2.3, -7.4 + i * 1.4), T(.2, -6.8 + i * 1.4)], C.gold[2]); } P.ink([T(-2.4, -8.5), T(3.6, -7.9)], C.gold[4]); P.ink([T(-3.1, -12.5), T(.4, -13.3), T(3.7, -12.7)], C.gold[4]); P.lim(T(-2.4, -12.4), T(3.4, -8.6), [[0, .8, .8], [1, .8, .8]], C.boot);
+    P.lim(T(-3, -1.8), T(3.2, -1.8), [[0, 1.2, 1.2], [1, 1.2, 1.2]], C.boot); P.ell(...T(1.8, -1.8), 1.1, 1.1, C.gold); for (let i = 0; i < 6; i++) { const q = T(2.2 + Math.sin(i / 5 * 3.1) * 1.8, -.4 + i * .95); P.dot(...q, C.wax[i % 3 ? 3 : 4]); } const c = T(2.3, 5.6); P.ink([[c[0], c[1] - .8], [c[0], c[1] + 2]], C.gold[4]); P.ink([[c[0] - 1, c[1]], [c[0] + 1, c[1]]], C.gold[4]);
+    P.lim(T(.4, -14.6), j.H(.2, 2.6), [[0, 1.6, 1.6], [1, 1.4, 1.5]], C.skin, -.12); P.lim(T(-.9, -15.9), T(1.9, -15.7), [[0, .7, .7], [1, .7, .7]], C.black); P.dot(...T(1.8, -15.2), C.red[4]);
   },
   headF(P, j) {
     const hk = local(j.head, j.hl, j.k * 1.12), H0 = hk, H = (x, y) => H0(-1.6 + (x + 1.8) * (y > -9 ? 1.25 : .98), -3.4 + (y + 4) * .72); // peineta calada
@@ -309,18 +303,19 @@ AN.madre = {
 const LOOP = ['idle', 'run', 'walk', 'kneel', 'climb', 'toll', 'stun', 'rezo'], cache = new Map();
 const poseAt = (sk, an, t) => { const A = AN[sk][an] || AN[sk].idle, i = clamp(Math.floor(t * A.n), 0, A.n - 1); return { i, p: A.f(i / (LOOP.includes(an) ? A.n : Math.max(1, A.n - 1))) }; };
 function render(sk, p) {
+  const V = SK[sk].pal; if (V) { const g = {}; for (const k in V) { g[k] = C[k]; C[k] = V[k]; } const s = SK[sk].pal; SK[sk].pal = null; try { return render(sk, p); } finally { SK[sk].pal = s; Object.assign(C, g); } }
   const S = SK[sk], P = new Px(S.w * DEN, S.h * DEN); P.S = DEN; P.dth = .32; let j = null; if (S.draw) S.draw(P, p); else j = rig(P, S, p, S.ox, S.oy);
   P.rim(.42); P.outline(C.ink); const { w, h, d } = P; let x0 = w, x1 = 0, y0 = h, y1 = 0; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[y * w + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (x1 < x0) x0 = x1 = y0 = y1 = 0; const c = mkCanvas(x1 - x0 + 1, y1 - y0 + 1); c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(d.buffer), w, h), -x0, -y0);
   return { c, ox: S.ox - x0 / DEN, oy: S.oy - y0 / DEN, w: c.width / DEN, h: c.height / DEN, wa: j && j.T(-3.6, -1.5).map((v, i) => v - [S.ox, S.oy][i]) };
 }
 function frame(sk, an, t, extra) {
-  const { i, p } = poseAt(sk, an, t), key = sk + an + i + (extra ? JSON.stringify(extra) : ''); let e = cache.get(key); if (!e) cache.set(key, e = render(sk, { ...p, ...extra })); return e;
+  const { i, p } = poseAt(sk, an, t); if (SK[sk].hoja) return pieza((AN[sk][an] || AN[sk].idle).H, i); const key = sk + an + i + (extra ? JSON.stringify(extra) : ''); let e = cache.get(key); if (!e) cache.set(key, e = render(sk, { ...p, ...extra })); return e;
 }
 // Recuerda la pose anterior de cada figura y la funde con la nueva durante unos pasos
 function blended(o, sk, an, t, n = 5) {
   const { p } = poseAt(sk, an, t); if (o.ban !== an) { o.bfrom = o.bpose; o.bt = o.ban ? 0 : n; o.ban = an; } o.bpose = p;
-  if (o.bt < n && o.bfrom && !SK[sk].draw) { const k = (o.bt + 1) / (n + 1), m = mix(o.bfrom, p, k * (2 - k)); if (o.btk !== G.t) { o.btk = G.t; o.bt++; o.bfr = render(sk, m); } o.bpose = m; return o.bfr; } return null;
+  if (SK[sk].hoja) return null; if (o.bt < n && o.bfrom && !SK[sk].draw) { const k = (o.bt + 1) / (n + 1), m = mix(o.bfrom, p, k * (2 - k)); if (o.btk !== G.t) { o.btk = G.t; o.bt++; o.bfr = render(sk, m); } o.bpose = m; return o.bfr; } return null;
 }
 const tinted = (e, col) => { if (!e['t' + col]) { const c = mkCanvas(e.c.width, e.c.height), g = c.getContext('2d'); g.drawImage(e.c, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, c.width, c.height); e['t' + col] = c; } return e['t' + col]; };
 const snap = v => Math.round(v * DEN) / DEN;
@@ -343,3 +338,10 @@ function slashSprite(kind, i, col = '#fff2dc', col2 = '#e2473f') {
     for (let y = 0; y < P.h; y++) for (let x = 0; x < P.w; x++) { const dx = x - c, dy = (y - c) * (kind === 'up' ? 1 : 1.25), d = Math.hypot(dx, dy), a = Math.atan2(dy, dx) / RAD; for (const b of [a, a - 360]) if (b > lo && b < hi) { const u = (b - h0) / (h1 - h0), th = Math.sin(u * Math.PI * .9 + .1) * r * .3 * (1 - t * .75); if (d < r && d > r - th) P.set(x, y, d > r - 2 - th * .35 ? A : hash(x, y) > t * .9 ? B : 0); } } }
   const cv = P.canvas(); arcs.set(key, cv); return cv;
 }
+
+// Votos: la misma mujer con otra arma, otros colores y otras animaciones de peso
+const conArma = (pal, weapon) => ({ ...SK.hero, pal, weapon });
+SK.hero_penitente = conArma({ cloth: ramp('#1c1418 #38262a #5a3c3a #82584a #a87c60 #d0a888'), red: ramp('#2c1408 #5c2c10 #94501c #c47c30 #e8ac54 #ffdc94'), veil: ramp('#140c0c #2c1a1a #48302c #6c4a40 #94705c #c09c80') }, (P, h, a) => { const f = local(h, 180 - a); P.poly([f(-2.7, -4), f(-3, -33), f(-1.2, -40), f(1.6, -37), f(3, -32), f(2.7, -4)], C.steel, (u, v, x, y) => (u < .36 ? .95 : u < .6 ? .3 : .66) - (hash(x >> 2, y >> 2) > .9 ? .25 : 0)); for (let i = 0; i < 5; i++) P.ink([f(-1.6, -9 - i * 5), f(1.6, -8 - i * 5)], C.steel[1]); P.lim(f(0, -2), f(0, 10), [[0, 1.1, 1.1], [1, .9, .9]], C.boot, t => Math.sin(t * 26) * .15); P.lim(f(-6, -3.4), f(6, -3.4), [[0, 1.3, 1.3], [1, 1.3, 1.3]], C.rust); P.ell(...f(0, 10.6), 1.8, 1.8, C.rust); });
+SK.hero_saetera = conArma({ cloth: ramp('#101a30 #1c2e50 #2c4a78 #4470a0 #6c9cc4 #a8d0e8'), red: ramp('#14283c #24507c #3c80b4 #64b0d8 #9cd8f0 #e0f8ff'), veil: ramp('#d8d4e4 #e4e0ec #ece8f2 #f4f0f8 #fcf8ff #ffffff').map((v, i) => ramp('#4c5470 #707c98 #98a4bc #bcc8d8 #dce4ee #f8fcff')[i]) }, (P, h, a) => { const f = local(h, 180 - a); P.lim(f(0, 14), f(0, -26), [[0, .9, .9], [1, .9, .9]], C.gold, t => Math.sin(t * 30) * .12); P.poly([f(-2.4, -25), f(0, -36), f(2.4, -25), f(0, -22)], C.steel, u => .95 - u * .6); for (let i = 0; i < 12; i++) P.ell(...f(...dirA(0, -25, i * 30, 4.6)), .7, .7, C.gold); P.ell(...f(0, -25), 1.6, 1.6, C.red); });
+SK.hero_tornera = conArma({ cloth: ramp('#0c1814 #16302a #245048 #387468 #5c9c8c #98ccb8'), red: ramp('#2c0c30 #581c5c #8c3490 #bc5cbc #e08ce0 #ffc8f8'), veil: ramp('#0a1210 #14221e #22382f #365446 #547868 #80a490') }, (P, h, a) => { const f = local(h, 180 - a); P.poly(smooth([f(-1.2, -2), f(-2.4, -9), f(-1, -16), f(3.4, -21.5), f(2, -14), f(1.4, -8), f(1.3, -2)]), C.steel, u => u < .5 ? .95 : .5); P.lim(f(0, -1), f(0, 4), [[0, .8, .8], [1, .7, .7]], C.boot); P.lim(f(-2.4, -2.4), f(2.4, -2.4), [[0, .8, .8], [1, .8, .8]], C.gold); P.ell(...f(0, 4.6), 1, 1, C.red); });
+for (const k of ['penitente', 'saetera', 'tornera']) AN['hero_' + k] = AN.hero;

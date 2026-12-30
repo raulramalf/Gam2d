@@ -9,6 +9,7 @@ const Z = {
 };
 const BGW = 720, bgCache = {};
 function bgLayers(z) {
+  if (Z[z].capas) return bgCache[z] ||= Z[z].capas();
   if (bgCache[z]) return bgCache[z];
   const L = [], H = 270, add = (f, fn, drift = 0) => { const P = new Px(BGW, H); fn(P); L.push({ c: P.canvas(), f, drift }); };
   const wrap = (P, x, w, fn) => { fn(x); if (x + w > BGW) fn(x - BGW); if (x - w < 0) fn(x + BGW); };
@@ -124,6 +125,6 @@ function bakeRoom(R) {
     else if (v === 4) for (let i = 0; i < 4; i++) { const q = 9 + hash(tx * 4 + i, ty) * 6, a = X + i * 4 + 2, l = (hash(i, tx) - .5) * 3; F.poly([[a - 1.6, Y + 16], [a + l, Y + 16 - q], [a + 1.8, Y + 16]], R.zone === 'salinas' ? C.coral : R.zone === 'aljibe' ? C.agua.slice(1) : C.steel.slice(0, 3)); if (hash(tx, i) > .5) F.line(a + l, Y + 16 - q, a, Y + 18 - q + 3, C.blood); }
     if (R.lad[ty * w + tx]) { F.rect(X + 2, Y, 2, 16, C.sack); F.rect(X + 12, Y, 2, 16, C.sack); for (const q of [3, 11]) F.rect(X + 2, Y + q, 12, 2, C.sack[2]); }
   }
-  R.lights = L.filter(l => l[2]); R.flames = L.filter(l => l[4]); R.bk = B.canvas(); R.fg = F.canvas(); R.fctx = R.fg.getContext('2d');
+  R.lights = L.filter(l => l[2]); R.flames = L.filter(l => l[4]); R.bk = B.canvas(); R.fg = F.canvas(); R.fctx = R.fg.getContext('2d'); if (B.imgs) { const g = R.bk.getContext('2d'); for (const f of B.imgs) f(g); } if (z.img) suelos(R);
 }
 const P5 = (F, X, Y, C) => { F.line(X + 2, Y + 3, X + 8, Y + 8, C.ink, 2); F.line(X + 8, Y + 8, X + 5, Y + 15, C.ink); F.line(X + 8, Y + 8, X + 14, Y + 11, C.ink, 2); F.line(X + 12, Y + 1, X + 8, Y + 8, C.red[1]); };

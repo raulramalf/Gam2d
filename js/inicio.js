@@ -16,5 +16,5 @@ addEventListener('touchstart', () => { UI.touch = true; document.body.classList.
 }
 { // arranque
   G.g = $('#c').getContext('2d'); let last = 0, acc = 0; const loop = n => { requestAnimationFrame(loop); In.pad(); acc += Math.min(100, n - last); last = n; let k = 0; while (acc >= 16.6 && k++ < 5) { G.step(); acc -= 16.667; } if (!window.QA) { G.draw(); G.warm(3); } };
-  const go = d => { if (d && d.S && !UI.load()) { G.S = d.S; UI.save(); } G.pl = new Player(); UI.title(); requestAnimationFrame(loop); }, h = window.claude && window.claude.hot; if (h && h.snapshot) h.snapshot(() => ({ S: G.S })); h && h.ready ? h.ready(go) : go(h && h.data);
+  const go = d => { if (d && d.S && !UI.load()) { G.S = d.S; UI.save(); } G.pl = new Player(); UI.title(); requestAnimationFrame(loop); }, h = window.claude && window.claude.hot; if (h && h.snapshot) h.snapshot(() => ({ S: G.S })); imgListas.then(() => h && h.ready ? h.ready(go) : go(h && h.data));
 }
