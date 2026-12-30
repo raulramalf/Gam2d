@@ -1,4 +1,5 @@
 Arte usado en el juego. Las figuras se han ampliado con Scale2x y recortado; algunas se han recoloreado.
+La Madre, la Novia, Don Álvaro, la Zarza y la Encina se han modificado: sus dibujos originales se han separado en piezas para animarlos.
 
 LICENCIA CC0 1.0 (dominio público) https://creativecommons.org/publicdomain/zero/1.0/
 - ansimuz (Luis Zuno), https://ansimuz.itch.io : series GothicVania (Cemetery, Church, Town, Swamp, Rocky Pass, Bridge),
@@ -8,6 +9,8 @@ LICENCIA CC0 1.0 (dominio público) https://creativecommons.org/publicdomain/zer
   https://opengameart.org/content/gothicvania-church-pack
   https://opengameart.org/content/gothicvania-town
   https://opengameart.org/content/gothicvania-magic-pack-9
+  https://opengameart.org/content/dancing-girl-sprites (la Doncella)
+  Junk Wasteland (el erial), héroe de Cemetery (el Lancero) y ciudad nocturna de Patreon's Collection (el arrabal).
 - LuizMelo, https://luizmelo.itch.io : Martial Hero 3 (el Jornalero) y Evil Wizard 2 (el Campanero).
   https://luizmelo.itch.io/evil-wizard-2
 - 7Soul, https://7soul.itch.io : iconos. https://opengameart.org/content/496-pixel-art-icons-for-medievalfantasy-rpg
@@ -23,3 +26,8 @@ LICENCIA CC-BY 3.0 (exige citar al autor) https://creativecommons.org/licenses/b
   https://opengameart.org/content/2d-animated-pixelate-character-clarice-the-noctural-creature-hunter
 - CobraLad, https://cobralad.itch.io/fantasy-portraits-32x32 : retratos de los demás personajes.
   https://opengameart.org/content/32x32-fantasy-portrait-set
+
+LICENCIA CC-BY 4.0 / 3.0 (exige citar al autor) https://creativecommons.org/licenses/by/4.0/
+- gilgaphoenixignis, publicado en https://opengameart.org : Don Álvaro, la Zarza y la Encina (recortados, recoloreados y animados).
+  https://opengameart.org/content/boss-cohort
+  https://opengameart.org/content/sotrak-rewop

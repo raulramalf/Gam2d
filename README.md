@@ -21,20 +21,26 @@ Abre `index.html` en el navegador. No hay que instalar ni compilar nada.
 
 En móvil aparecen controles táctiles. Hay tres partidas, que se guardan en el navegador. Las teclas, el volumen, el temblor y la dificultad se cambian en las opciones.
 
-## Votos
+## Clases
 
 Al empezar (y después, en los velatorios, si consigues el recibo del Acreedor) eliges quién pelea:
 
-- **Plañidera**: espada, equilibrada.
-- **Penitente**: acero de luto, lenta y dura; los golpes flojos no la interrumpen mientras ataca.
-- **Ermitaño**: puños y fuego frío; plegarias baratas y en abanico.
-- **Jornalero**: hoja ancha, muy rápido; cada corte devuelve vida.
+| Clase | Estilo | Tajo cargado | Plegaria |
+| --- | --- | --- | --- |
+| **Doncella** (inicial) | Cuchillos y baile; hiere a los dos lados | Gira hiriendo alrededor | Cinco cuchillos |
+| **Plañidera** | Espada equilibrada | Media luna que vuela | Saeta |
+| **Penitente** | Lenta y dura; los golpes flojos no la frenan | Abre la tierra a los dos lados | Corona de espinas |
+| **Ermitaño** | Puños y fuego frío; el duelo se recupera solo | Tres llamaradas | Abanico de saetas |
+| **Jornalero** | Muy rápido; cada corte devuelve vida | Cuatro cortes seguidos | Hoz que vuelve |
+| **Lancero** | Pica larga, en línea estrecha | Embestida que atraviesa | Lluvia de picas |
+
+La historia tiene dos actos, ocho jefes, catorce cartas repartidas por el mapa y tres finales.
 
 Rodar justo cuando te van a dar cuenta como esquiva perfecta: ralentiza el tiempo y da duelo. En Opciones, «Ver cajas de golpe» enseña dónde pega y dónde recibe cada uno.
 
 ## Arte de terceros
 
-Todo el arte es de terceros: ansimuz, LuizMelo, Redshrike, jaymeehuynh, CobraLad, 7Soul, Cethiel y otros. Autores, licencias y enlaces en `img/CREDITOS.txt`; al redistribuir el juego hay que conservar ese archivo.
+Todo el arte es de terceros: ansimuz, LuizMelo, Redshrike, jaymeehuynh, CobraLad, gilgaphoenixignis, 7Soul, Cethiel y otros. Autores, licencias y enlaces en `img/CREDITOS.txt`; al redistribuir el juego hay que conservar ese archivo.
 
 ## Código
 
@@ -45,6 +51,7 @@ Todo el arte es de terceros: ansimuz, LuizMelo, Redshrike, jaymeehuynh, CobraLad
 | `js/arte.js` | Imágenes, animaciones, fondos con paralaje, suelos, atrezo y retratos |
 | `js/world.js` | Mapa: salas, enemigos, objetos y salidas |
 | `js/entities.js` | Física, protagonista, enemigos, jefes y proyectiles |
+| `js/acto2.js` | Segundo acto: jefes, voces, cartas, tajos cargados y plegarias |
 | `js/audio.js` | Música y efectos sintetizados |
 | `js/game.js` | Bucle, cámara, iluminación y progreso |
 | `js/progreso.js` | Opciones, dificultad, logros, libro de difuntos y romería |

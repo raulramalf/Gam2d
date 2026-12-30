@@ -16,13 +16,19 @@ const HOJAS = {
   antorcha: {"w":48,"h":49,"ax":25,"ay":48,"izq":1,"a":{"run":[0,16]}},
   craneo: {"w":91,"h":101,"ax":47,"ay":54,"izq":1,"a":{"idle":[0,8]}},
   hueco: {"w":43,"h":58,"ax":21,"ay":30,"izq":1,"a":{"idle":[0,4]}},
-  gorgona: {"w":59,"h":90,"ax":29,"ay":87,"izq":1,"a":{"f0":[0,8],"f1":[8,8],"f2":[16,8]}},
-  mago: {"w":124,"h":110,"ax":67,"ay":109,"izq":1,"a":{"idle":[0,8]}},
+  gorgona: {"w":106,"h":128,"ax":49,"ay":103,"izq":0,"cols":18,"a":{"idle":[0,8],"walk":[8,8],"wind":[16,8],"atk":[24,10],"rezo":[34,8],"rugir":[42,12],"stun":[54,6],"hurt":[60,2],"dead":[62,10]}},
+  mago: {"w":166,"h":154,"ax":76,"ay":135,"izq":0,"cols":12,"a":{"idle":[0,8],"walk":[8,8],"wind":[16,8],"atk":[24,12],"lanza":[36,14],"canto":[50,10],"rugir":[60,12],"stun":[72,6],"hurt":[78,2],"dead":[80,12]}},
   brujo: {"w":164,"h":143,"ax":51,"ay":142,"izq":0,"a":{"idle":[0,8],"run":[8,8],"a1":[16,8],"death":[24,7]}},
   v_woman: {"w":25,"h":42,"ax":13,"ay":41,"izq":0,"a":{"idle":[0,7]}},
   v_oldman: {"w":31,"h":44,"ax":14,"ay":43,"izq":0,"a":{"idle":[0,8]}},
   v_bearded: {"w":30,"h":46,"ax":15,"ay":45,"izq":0,"a":{"idle":[0,5]}},
   v_hatman: {"w":18,"h":47,"ax":8,"ay":46,"izq":0,"a":{"idle":[0,4]}},
-  azulada: {"w":41,"h":51,"ax":21,"ay":41,"izq":0,"a":{"a":[0,6]}}
+  azulada: {"w":41,"h":51,"ax":21,"ay":41,"izq":0,"a":{"a":[0,6]}},
+  lancero: {"w":96,"h":85,"ax":44,"ay":74,"izq":0,"cols":20,"a":{"idle":[0,4],"run":[4,6],"attack":[10,5],"crouch":[15,1],"hurt":[16,1],"jump":[17,4],"alto":[21,1],"bajo":[22,1],"arriba":[23,1],"pica":[24,1],"roll":[25,8],"tira":[33,1]}},
+  pica: {"w":8,"h":30,"ax":4,"ay":27,"izq":0,"cols":1,"a":{"a":[0,1]}},
+  zarza: {"w":106,"h":104,"ax":53,"ay":92,"izq":0,"cols":18,"a":{"idle":[0,8],"walk":[8,8],"wind":[16,7],"atk":[23,11],"rugir":[34,10],"cava":[44,6],"stun":[50,6],"hurt":[56,2],"dead":[58,10]}},
+  doncella: {"w":45,"h":58,"ax":22,"ay":52,"izq":0,"cols":44,"a":{"balancing":[0,8],"hips":[8,8],"skip":[16,8],"slide":[24,8],"snap":[32,8],"cae":[40,3],"baja":[43,2],"roll":[45,8],"pica":[53,1],"tira":[54,1]}},
+  hidalgo: {"w":137,"h":137,"ax":42,"ay":120,"izq":0,"cols":14,"a":{"idle":[0,8],"walk":[8,8],"wind":[16,8],"atk":[24,12],"wind2":[36,7],"atk2":[43,12],"leap":[55,4],"rugir":[59,12],"stun":[71,6],"hurt":[77,2],"dead":[79,12]}},
+  encina: {"w":176,"h":157,"ax":90,"ay":145,"izq":0,"cols":11,"a":{"idle":[0,8],"wind":[8,7],"atk":[15,10],"wind2":[25,6],"atk2":[31,9],"rezo":[40,8],"rugir":[48,10],"stun":[58,6],"hurt":[64,2],"dead":[66,12]}}
 };
 const ICONOS = ["diente", "acacia", "sal", "hueso", "mecha", "parpado", "ceniza", "tizon", "espejo", "clavo", "badajo", "cuenta", "llave", "vuelo", "sello", "votos", "velo", "culpa", "dolor", "cirio", "tacon", "estocada", "campanilla", "gema", "daga", "bolsa"];

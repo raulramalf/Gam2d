@@ -78,15 +78,39 @@ const ROOMS = {
     x: [[0, 62, 1, 4, 'nave', 93, 22, -1]] },
   campana: { name: 'La Campana Muda', zone: 'torre', w: 40, h: 18, gx: 230, gy: -76,
     s: [[0, 0, 1, 18], [0, 15, 40, 3], [39, 0, 1, 18]], d: [['campana', 20, 6, 2.6], ['cruz', 6, 15, 1.2], ['cruz', 34, 15, 1.2], ['reja', 1.5, 15, 60], ['reja', 34.8, 15, 60], ['velas', 12, 15, 6], ['velas', 28, 15, 6]],
-    e: [['jefe', 28, 15, 'campanero'], ['final', 20, 15]], boss: { gate: [], key: 'campanero', trig: 10 }, x: [] }
+    e: [['jefe', 28, 15, 'campanero'], ['soga', 20, 15]], boss: { gate: [], key: 'campanero', trig: 10 }, x: [] },
+  arrabal: { name: 'Arrabal de los Álvarez', zone: 'arrabal', w: 96, h: 20, gx: 272, gy: -78,
+    s: [[0, 0, 1, 20], [0, 15, 28, 5], [28, 17, 5, 3], [33, 15, 24, 5], [57, 17, 5, 3], [62, 15, 34, 5], [12, 12, 5, 3], [17, 9, 6, 6], [40, 12, 4, 3], [44, 9, 7, 6], [71, 12, 5, 3], [80, 11, 6, 4], [95, 0, 1, 11]], o: [[24, 11, 3], [29, 12, 3], [34, 10, 4], [52, 11, 4], [57, 13, 4], [64, 11, 4], [76, 9, 3], [45, 5, 5], [40, 7, 3]], k: [[28, 16, 5], [57, 16, 5]],
+    d: [['nocasa', 4, 15, 1], ['nofarol', 11, 15], ['nocasa', 34, 15, 0], ['nofarol', 25, 15], ['nocosa', 38, 15, 'cajas'], ['nofarol', 54, 15], ['nocasa', 63, 15, 2], ['nocosa', 68, 15, 'carro'], ['nofarol', 78, 15], ['nocasa', 82, 11, 0], ['nocosa', 90, 15, 'pozo'], ['velatorio', 8, 15], ['cosa', 20, 9, 'cruces'], ['nofarol', 47, 9], ['velas', 93, 15, 4]],
+    e: [['velatorio', 8, 15], ['puerta', 3, 15, 'campana', 20, 15], ['npc', 26, 15, 'sereno'], ['cirial', 20, 9], ['flag', 36, 15], ['galgo', 53, 15], ['salinero', 47, 9], ['tambor', 42, 12], ['gata', 66, 15], ['quer', 60, 8], ['salinero', 83, 11], ['galgo', 91, 15], ['alma', 46.5, 5, 220], ['alma', 77, 9, 220], ['item', 41, 7, 'cuenta:soga'], ['carta', 14, 12, 9], ['carta', 73, 12, 8]],
+    x: [[95, 11, 1, 4, 'solar', 2, 15, 1]] },
+  solar: { name: 'Patio de los Álvarez', zone: 'arrabal', w: 42, h: 18, gx: 368, gy: -78,
+    s: [[0, 0, 1, 11], [0, 15, 42, 3], [41, 0, 1, 11]], d: [['nocasa', 2, 15, 2], ['nofarol', 14.5, 15], ['nocasa', 16, 15, 1], ['nofarol', 28.5, 15], ['nocasa', 30, 15, 2]],
+    e: [['jefe', 30, 15, 'hidalgo'], ['item', 22, 15, 'dolor', 'hidalgo'], ['carta', 38, 15, 10]], boss: { gate: [[0, 11, 1, 4], [41, 11, 1, 4]], key: 'hidalgo', trig: 9 }, x: [[0, 11, 1, 4, 'arrabal', 93, 15, -1], [41, 11, 1, 4, 'erial', 2, 15, 1]] },
+  erial: { name: 'El Erial Verde', zone: 'erial', w: 106, h: 22, gx: 410, gy: -80,
+    s: [[0, 0, 1, 11], [0, 15, 22, 7], [22, 19, 8, 3], [30, 15, 14, 7], [44, 19, 10, 3], [54, 13, 12, 9], [66, 19, 8, 3], [74, 15, 32, 7], [84, 11, 6, 4], [105, 0, 1, 11]], o: [[24, 13, 4], [34, 11, 5], [39, 8, 4], [46, 13, 4], [50, 10, 3], [58, 9, 5], [67, 12, 4], [70, 9, 4], [78, 11, 4]], k: [[22, 18, 8], [44, 18, 10], [66, 18, 8]],
+    d: [['garra', 12, 15], ['garra', 38, 15, 1], ['cosa', 6, 15, 'cruces'], ['cosa', 33, 15, 'arbol2'], ['cosa', 60, 13, 'parca'], ['velatorio', 56, 13], ['garra', 80, 15], ['cosa', 87, 11, 'cruzG'], ['garra', 98, 15, 1], ['velas', 58.6, 13, 4]],
+    e: [['velatorio', 56, 13], ['exhu', 14, 15], ['anima', 26, 8], ['ardido', 35, 15], ['ardido', 41, 15], ['beata', 63, 13], ['anima', 50, 6], ['yegua', 82, 15], ['costal', 87, 11], ['hereje', 97, 15], ['quer', 71, 5], ['alma', 60, 9, 260], ['alma', 72, 9, 260], ['item', 41, 8, 'cirio'], ['item', 80, 11, 'cuenta:savia'], ['carta', 37, 11, 11]],
+    x: [[0, 11, 1, 4, 'solar', 39, 15, -1], [105, 11, 1, 4, 'zarzal', 2, 15, 1]] },
+  zarzal: { name: 'El Zarzal', zone: 'erial', w: 40, h: 18, gx: 516, gy: -80,
+    s: [[0, 0, 1, 11], [0, 15, 40, 3], [39, 0, 1, 11]], d: [['garra', 6, 15], ['garra', 33, 15, 1], ['cosa', 20, 15, 'arbol2']],
+    e: [['jefe', 29, 15, 'zarza'], ['item', 21, 15, 'cirio', 'zarza']], boss: { gate: [[0, 11, 1, 4], [39, 11, 1, 4]], key: 'zarza', trig: 9 }, x: [[0, 11, 1, 4, 'erial', 103, 15, -1], [39, 11, 1, 4, 'umbral', 2, 15, 1]] },
+  umbral: { name: 'El Último Umbral', zone: 'erial', w: 34, h: 18, gx: 556, gy: -80,
+    s: [[0, 0, 1, 11], [0, 15, 34, 3], [33, 0, 1, 11]], d: [['velatorio', 9, 15], ['cosa', 17, 15, 'cruces'], ['garra', 27, 15, 1], ['velas', 14, 15, 6], ['cosa', 22, 15, 'losa']],
+    e: [['velatorio', 9, 15], ['npc', 20, 15, 'ninafin'], ['carta', 13, 15, 12], ['carta', 26, 15, 13]], x: [[0, 11, 1, 4, 'zarzal', 37, 15, -1], [33, 11, 1, 4, 'ahorcados', 2, 15, 1]] },
+  ahorcados: { name: 'La Encina de los Ahorcados', zone: 'erial', w: 46, h: 18, gx: 590, gy: -80,
+    s: [[0, 0, 1, 11], [0, 15, 46, 3], [45, 0, 1, 18]], d: [['garra', 5, 15], ['garra', 41, 15, 1], ['cosa', 10, 15, 'cruces'], ['cosa', 37, 15, 'cruces']],
+    e: [['jefe', 32, 15, 'encina'], ['final', 23, 15]], boss: { gate: [[0, 11, 1, 4]], key: 'encina', trig: 10 }, x: [[0, 11, 1, 4, 'umbral', 31, 15, -1]] }
 };
 // Barriles que se rompen y sueltan lágrimas
-const JARRAS = {"camino": [[31, 15], [42, 15], [54, 15], [75, 15]], "plaza": [[13, 20], [45, 20], [70, 20]], "calle": [[17, 18], [25, 15], [45, 16], [50, 16], [62, 17], [84, 22]], "osario": [[28, 13], [44, 13], [4, 18], [22, 22], [60, 17], [77, 13], [41, 32], [70, 32], [9, 27]], "cripta": [[5, 15], [33, 15]], "nave": [[12, 22], [22, 18], [30, 22], [50, 22], [58, 16], [75, 22], [92, 22]], "torre": [[4, 66], [27, 58], [8, 50], [21, 45], [10, 36], [29, 30], [13, 20]], "salinas": [[100, 15], [82, 13], [65, 12], [60, 15], [45, 13], [30, 11], [25, 15]], "aljibe": [[76, 24], [73, 20], [59, 17], [48, 21], [42, 14], [23, 18], [10, 24]], "luto": [[11, 15], [20, 15]]};
+const JARRAS = {"arrabal": [[6, 15], [22, 9], [35, 15], [50, 9], [65, 15], [85, 11]], "erial": [[8, 15], [32, 15], [57.5, 13], [76, 15], [95, 15]], "umbral": [[5, 15]], "camino": [[31, 15], [42, 15], [54, 15], [75, 15]], "plaza": [[13, 20], [45, 20], [70, 20]], "calle": [[17, 18], [25, 15], [45, 16], [50, 16], [62, 17], [84, 22]], "osario": [[28, 13], [44, 13], [4, 18], [22, 22], [60, 17], [77, 13], [41, 32], [70, 32], [9, 27]], "cripta": [[5, 15], [33, 15]], "nave": [[12, 22], [22, 18], [30, 22], [50, 22], [58, 16], [75, 22], [92, 22]], "torre": [[4, 66], [27, 58], [8, 50], [21, 45], [10, 36], [29, 30], [13, 20]], "salinas": [[100, 15], [82, 13], [65, 12], [60, 15], [45, 13], [30, 11], [25, 15]], "aljibe": [[76, 24], [73, 20], [59, 17], [48, 21], [42, 14], [23, 18], [10, 24]], "luto": [[11, 15], [20, 15]]};
 ROOMS.plaza.hints = [[7, 20, 'alto']]; ROOMS.osario.hints = [[2, 14, 'alto']]; ROOMS.camino.hints.unshift([0, 3.5, 'muro']);
 ROOMS.osario.e.push(['item', 27, 13, 'campanilla']);
 for (const k in JARRAS) for (const [x, y] of JARRAS[k]) ROOMS[k].e.push(['jarra', x, y]);
 ROOMS.torre.d.push(['puerta', 20, 12]);
 delete ROOMS.osario.s2;
+// Cartas del primer acto
+for (const [r, x, y, n] of [['camino', 34, 13, 0], ['plaza', 48, 20, 1], ['calle', 50, 16, 2], ['osario', 14, 27, 3], ['nave', 52.5, 22, 4], ['salinas', 63, 12, 5], ['aljibe', 71.5, 20, 6], ['convento', 32, 13, 7]]) ROOMS[r].e.push(['carta', x, y, n]);
 function buildRoom(id) {
   const D = ROOMS[id], R = Object.assign({ id }, D), n = R.w * R.h; R.tiles = new Uint8Array(n); R.lad = new Uint8Array(n);
   const put = (a, v, m = R.tiles) => { for (const [x, y, w = 1, h = 1] of a || []) for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (i >= 0 && j >= 0 && i < R.w && j < R.h) m[j * R.w + i] = v; };
