@@ -1,6 +1,6 @@
 # Duelo: la última plañidera
 
-Videojuego de acción y exploración 2D (metroidvania con combate exigente) hecho desde cero en JavaScript y Canvas, sin motor ni recursos externos: el pixel art, las animaciones, la música y los efectos se generan por código.
+Videojuego de acción y exploración 2D (metroidvania con combate exigente) hecho en JavaScript y Canvas, sin motor. Los personajes, escenarios, retratos e iconos son de artistas de pixel art con licencia libre (`img/CREDITOS.txt`); la música y los efectos de sonido se generan por código.
 
 ## Jugar
 
@@ -23,28 +23,26 @@ En móvil aparecen controles táctiles. Hay tres partidas, que se guardan en el 
 
 ## Votos
 
-Al empezar (y después, en los velatorios, si consigues el recibo del Acreedor) eliges cómo pelea la plañidera:
+Al empezar (y después, en los velatorios, si consigues el recibo del Acreedor) eliges quién pelea:
 
 - **Plañidera**: espada, equilibrada.
-- **Penitente**: mandoble lento y largo; los golpes flojos no la interrumpen mientras ataca.
-- **Saetera**: lanza; plegarias baratas y en abanico.
-- **Tornera**: navaja muy rápida que devuelve vida.
+- **Penitente**: acero de luto, lenta y dura; los golpes flojos no la interrumpen mientras ataca.
+- **Ermitaño**: puños y fuego frío; plegarias baratas y en abanico.
+- **Jornalero**: hoja ancha, muy rápido; cada corte devuelve vida.
 
 Rodar justo cuando te van a dar cuenta como esquiva perfecta: ralentiza el tiempo y da duelo. En Opciones, «Ver cajas de golpe» enseña dónde pega y dónde recibe cada uno.
 
 ## Arte de terceros
 
-El camposanto, el convento y sus enemigos usan los packs GothicVania de Luis Zuno (ansimuz), CC0. Detalle y enlaces en `img/CREDITOS.txt`. El resto del arte se dibuja con código.
+Todo el arte es de terceros: ansimuz, LuizMelo, Redshrike, jaymeehuynh, CobraLad, 7Soul, Cethiel y otros. Autores, licencias y enlaces en `img/CREDITOS.txt`; al redistribuir el juego hay que conservar ese archivo.
 
 ## Código
 
 | Archivo | Contenido |
 | --- | --- |
-| `js/px.js` | Rasterizador de pixel art con luz por píxel |
-| `js/figuras.js` | Personajes articulados, poses, mezcla de animaciones y tela con física |
-| `js/figuras-sal.js` | Figuras de las salinas y el aljibe |
-| `js/retratos.js` | Retratos de diálogos y jefes |
-| `js/art.js` | Fondos con paralaje, sillería y atrezo |
+| `js/px.js` | Utilidades comunes |
+| `js/hojas.js` | Medidas de cada hoja de sprites (generado) |
+| `js/arte.js` | Imágenes, animaciones, fondos con paralaje, suelos, atrezo y retratos |
 | `js/world.js` | Mapa: salas, enemigos, objetos y salidas |
 | `js/entities.js` | Física, protagonista, enemigos, jefes y proyectiles |
 | `js/audio.js` | Música y efectos sintetizados |
@@ -58,4 +56,4 @@ Para añadir una sala, copia una entrada de `ROOMS` en `js/world.js` y ejecuta `
 
 Tipografías Grenze y Grenze Gotisch, con licencia SIL Open Font (`fonts/OFL.txt`).
 
-`node pruebas/combate.js` comprueba que cada golpe llega hasta donde llega el dibujo y que los botones adelantados no se pierden. `js/gotica.js` carga las imágenes de `img/`.
+`node pruebas/combate.js` comprueba que cada golpe llega hasta donde llega el dibujo y que los botones adelantados no se pierden.

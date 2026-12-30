@@ -1,8 +1,6 @@
 // Entrada de teclado, ratón y tacto, y arranque del bucle.
 addEventListener('keydown', e => { if (UI.cap) { e.preventDefault(); return UI.cap(e.code); } const a = In.map[e.code]; if (!a || e.ctrlKey || e.metaKey) return; e.preventDefault(); Snd.init(); if (G.ui) { if (!e.repeat || a === 'up' || a === 'down') UI.key(a); return; } if (!e.repeat) In.down(a); });
 addEventListener('keyup', e => { const a = In.map[e.code]; if (a) In.up(a); });
-// el resto de la mezcla de retratos se prepara en ratos libres
-setTimeout(() => { for (const k in RET) setTimeout(() => retrato(k), 60 * Object.keys(RET).indexOf(k)); }, 1500);
 addEventListener('blur', () => { In.clear(); if (G.state === 'play' && !G.ui && G.pl.st !== 'dead') UI.pause(); });
 $('#menu').addEventListener('click', e => { Snd.init(); const b = e.target.closest('button[data-i]'); if (b) UI.pick(+b.dataset.i); });
 $('#menu').addEventListener('pointermove', e => { const b = e.target.closest('button[data-i]'); if (b && UI.items && +b.dataset.i !== UI.i) { UI.i = +b.dataset.i; UI.focus(); } });

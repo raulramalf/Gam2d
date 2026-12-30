@@ -17,7 +17,8 @@ const r=await p.evaluate(()=>{window.QA=1;UI.close();const o={},S=newSave();G.st
  // botones adelantados: se guardan mientras la acción no se puede hacer
  sala();P().set('dodge');run(22);In.down('atk');run(1);In.up('atk');run(8);o['atacar al final de rodar']=[P().st==='atk1',P().st];
  sala();run(1);In.down('jump');run(6);In.up('jump');let vis={};run(60,i=>{if(P().vy>0&&P().y>G.pl.safe[1]-14&&!vis.p){In.down('dodge');vis.p=1}else In.up('dodge');vis[P().st]=1});o['rodar pedido en el aire']=[vis.dodge,Object.keys(vis).join()];
- sala();In.down('atk');run(1);In.up('atk');let q=0;run(12,i=>{if(P().caja&&!q)q=i+1});o['el tajo sale pronto']=[q>0&&q<=8,q+' cuadros'];
+ for(const [k,an,c] of [['madre','atk',44],['campanero','atk',130],['campanero','atk2',130]]){const D=FO[k],w=ancho(D.sk||k,an,.14,.4,D.scale);o['alcance '+k+' '+an]=[Math.abs(c-w)<=14,`caja ${c} dibujo ${Math.round(w)}`]}
+ sala();P().caja=null;In.down('atk');run(1);In.up('atk');let q=0;run(12,i=>{if(P().caja&&!q)q=i+1});o['el tajo sale pronto']=[q>0&&q<=8,q+' cuadros'];
  sala();P().inv=0;P().set('dodge');run(4);P().du=10;const du=10;P().hit(10,P().x+20,{src:pon('cirial',40)});o['esquiva perfecta']=[P().du>du&&P().hp===P().mhp];
  sala('saetera');P().du=30;P().set('cast');run(20);o['abanico de saetas']=[G.shots.length===3&&P().du>=14,G.shots.length];
  sala('tornera');P().hp=40;pon('costal',34);P().strike([P().x,P().y-50,60,50],5,0);o['navaja cura']=[P().hp>40];
