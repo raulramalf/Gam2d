@@ -1,7 +1,7 @@
 // Recorre cada sala con la física real y avisa de lo que no se puede alcanzar.
 // Uso: node pruebas/recorrido.js [salas]   (necesita playwright)
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();p.on('pageerror',e=>console.log(e.message));
-await p.goto('file://'+require('path').resolve(__dirname,'../index.html'));await p.waitForTimeout(500);
+await p.addInitScript(()=>{const k='duelo-opciones';localStorage.setItem(k,JSON.stringify({...JSON.parse(localStorage.getItem(k)||'{}'),pintura:0}))}); await p.goto('file://'+require('path').resolve(__dirname,'../index.html'));await p.waitForTimeout(500);
 const run=(id,x,y,ab,torpe)=>p.evaluate(([id,x,y,ab,torpe])=>{window.QA=1;Object.assign(SALTO,torpe?{v:6.2,v2:5.5,run:1.9,coy:1,ayuda:false}:{v:7,v2:6.3,run:2.3,coy:10,ayuda:true});UI.close();G.state='test';const S=newSave();S.ab=ab;if(ab.roto)S.flags['roto:osario']=1;G.S=S;G.cache={};G.pl=new Player();const o=bakeRoom;window.__b=1;G.room=buildRoom(id);const R=G.room;if(ab.roto)R.tiles=R.tiles.map(v=>v===5?0:v);R.x=ROOMS[id].x;G.ents=[];G.shots=[];G.rings=[];G.t=1;const P=G.pl;
  let spiked=false;P.spike=function(){spiked=true};const fx=Snd.fx;Snd.fx=()=>{};G.dust=()=>{};G.part=()=>{};
  const A=[{right:1},{left:1},{},{right:1,jump:1},{left:1,jump:1},{jump:1},{up:1},{down:1}];
@@ -22,5 +22,8 @@ const CASOS=[['camino',5,15,N,['plaza'],[]],['camino',5,15,D,['plaza','salinas']
 ['arrabal',5,15,D,['solar'],[]],['arrabal',93,15,D,['solar'],[]],['solar',2,15,D,['arrabal','erial'],[]],['erial',2,15,D,['solar','zarzal'],[]],['erial',103,15,D,['solar','zarzal'],[]],['zarzal',2,15,D,['erial','umbral'],[]],['umbral',2,15,D,['zarzal','ahorcados'],[]],['ahorcados',2,15,D,['umbral'],[]]];
 // Cada caso se juega dos veces: con el salto real (nada debe alcanzarse antes de tiempo)
 // y con una jugadora torpe, que salta y corre menos y no tiene ayudas (nada debe quedar fuera).
-let mal=0;for(const [id,x,y,ab,sal,fuera] of CASOS.filter(c=>!process.argv[2]||process.argv.slice(2).includes(c[0])))for(const torpe of [false,true]){const r=await run(id,x,y,ab,torpe),f=sal.filter(q=>!r.ex.includes(q)),n=r.no.filter(q=>!fuera.includes(q)),l=torpe?[]:fuera.filter(q=>!r.no.includes(q)),ok=!f.length&&!n.length&&!l.length;if(!ok)mal++;console.log(ok?'BIEN ':'MAL  ',torpe?'torpe':'real ',id,x+','+y,JSON.stringify(ab),f.length?'salidas inaccesibles: '+f:'',n.length?'fuera de alcance: '+n:'',l.length?'accesible antes de tiempo: '+l:'');}
-await b.close();process.exit(mal?1:0)})()
+// Con «recuerdos i/n» recorre la parte i de n de las 247 salas de los trece nombres, sin doble salto y con la jugadora torpe.
+let casos=CASOS.filter(c=>!process.argv[2]||process.argv.slice(2).includes(c[0]));const rec=process.argv[2]==='recuerdos';
+if(rec){const [i,n]=(process.argv[3]||'0/1').split('/').map(Number);casos=(await p.evaluate(()=>Object.entries(ROOMS).filter(([,r])=>r.mem).map(([k,r])=>[k,2,r.ent||15,{},r.x.map(e=>e[4]).filter(Boolean),[]]))).filter((_,j)=>j%n===i)}
+let mal=0;for(const [id,x,y,ab,sal,fuera] of casos)for(const torpe of rec?[true]:[false,true]){const r=await run(id,x,y,ab,torpe),f=sal.filter(q=>!r.ex.includes(q)),n=r.no.filter(q=>!fuera.includes(q)),l=torpe?[]:fuera.filter(q=>!r.no.includes(q)),ok=!f.length&&!n.length&&!l.length;if(!ok)mal++;if(!ok||!rec)console.log(ok?'BIEN ':'MAL  ',torpe?'torpe':'real ',id,x+','+y,JSON.stringify(ab),f.length?'salidas inaccesibles: '+f:'',n.length?'fuera de alcance: '+n:'',l.length?'accesible antes de tiempo: '+l:'');}
+if(rec)console.log(`${casos.length} salas de recuerdo, ${mal} con problemas`);await b.close();process.exit(mal?1:0)})()

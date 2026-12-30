@@ -1,4 +1,4 @@
-Arte usado en el juego. Las figuras se han ampliado con Scale2x y recortado; algunas se han recoloreado.
+Arte usado en el juego. El arte original se ha ampliado, alisado y recortado; algunas figuras se han recoloreado.
 La Madre, la Novia, Don Álvaro, la Zarza y la Encina se han modificado: sus dibujos originales se han separado en piezas para animarlos.
 
 LICENCIA CC0 1.0 (dominio público) https://creativecommons.org/publicdomain/zero/1.0/
@@ -22,12 +22,68 @@ LICENCIA CC0 1.0 (dominio público) https://creativecommons.org/publicdomain/zer
 LICENCIA CC-BY 3.0 (exige citar al autor) https://creativecommons.org/licenses/by/3.0/
 - Stephen Challener (Redshrike), con Balmer, publicado en https://opengameart.org : la Madre y la Novia Ahogada (recortadas y animadas).
   https://opengameart.org/content/bosses-and-monsters-spritesheets-ars-notoria
-- jaymeehuynh : retrato de la protagonista ("Clarice, the nocturnal creature hunter"), recortado.
-  https://opengameart.org/content/2d-animated-pixelate-character-clarice-the-noctural-creature-hunter
-- CobraLad, https://cobralad.itch.io/fantasy-portraits-32x32 : retratos de los demás personajes.
-  https://opengameart.org/content/32x32-fantasy-portrait-set
+
+- Ti Mi, "Isometric Hero and Creatures" : casi todos los enemigos comunes (recortados, recoloreados, iluminados y animados).
+  https://opengameart.org/content/isometric-hero-and-creatures
+- Redshrike, minotauro : el Toro de la última fiesta (recoloreado). https://opengameart.org/content/minotaur
+
+LICENCIA CC-BY 4.0 (exige citar al autor) https://creativecommons.org/licenses/by/4.0/
+- SoloDeveloping : araña (recoloreada). https://opengameart.org/content/isometric-spider-3-animations
 
 LICENCIA CC-BY 4.0 / 3.0 (exige citar al autor) https://creativecommons.org/licenses/by/4.0/
 - gilgaphoenixignis, publicado en https://opengameart.org : Don Álvaro, la Zarza y la Encina (recortados, recoloreados y animados).
   https://opengameart.org/content/boss-cohort
   https://opengameart.org/content/sotrak-rewop
+
+CUADROS (dominio público, Open Access del Metropolitan Museum of Art, https://www.metmuseum.org)
+Fondos, retratos y cinemáticas. Recortados y con el color ajustado.
+  Alessandro Magnasco, Nuns at Work — metmuseum.org/art/collection/search/436936
+  Anthony van Dyck, Study Head of an Old Man with a White Beard — metmuseum.org/art/collection/search/436260
+  Arnold Böcklin, Island of the Dead — metmuseum.org/art/collection/search/435683
+  Baldassarre Tommaso Peruzzi, Portrait of an Olivetan Monk — metmuseum.org/art/collection/search/437275
+  Camille Corot, The Burning of Sodom (formerly "The Destruction of Sodom") — metmuseum.org/art/collection/search/435967
+  Caspar David Friedrich, Two Men Contemplating the Moon — metmuseum.org/art/collection/search/438417
+  Dieric Bouts, The Mourning Virgin; Christ Crowned with Thorns — metmuseum.org/art/collection/search/435763
+  Edgar Degas, The Old Italian Woman — metmuseum.org/art/collection/search/436120
+  Edouard Manet, The Funeral — metmuseum.org/art/collection/search/436952
+  El Greco (Domenikos Theotokopoulos), Portrait of an Old Man — metmuseum.org/art/collection/search/436574
+  El Greco (Domenikos Theotokopoulos), View of Toledo — metmuseum.org/art/collection/search/436575
+  Federico Barocci, Saint Francis — metmuseum.org/art/collection/search/438688
+  Francisco de Zurbarán, The Young Virgin — metmuseum.org/art/collection/search/437971
+  François Marius Granet, The Choir of the Capuchin Church in Rome — metmuseum.org/art/collection/search/436569
+  François-Auguste Biard, Bust-Length Study of a Man — metmuseum.org/art/collection/search/856295
+  Georges Michel, The Mill of Montmartre — metmuseum.org/art/collection/search/437080
+  Georges de La Tour, The Penitent Magdalen — metmuseum.org/art/collection/search/436839
+  Giacomo Ceruti, An Old Man with a Dog — metmuseum.org/art/collection/search/828497
+  Govert Flinck, Bearded Man with a Velvet Cap — metmuseum.org/art/collection/search/436309
+  Gustave Courbet, The Sea — metmuseum.org/art/collection/search/436021
+  Gustave Courbet, The Source of the Loue — metmuseum.org/art/collection/search/436023
+  Hans Memling, Portrait of an Old Man — metmuseum.org/art/collection/search/437055
+  Hieronymus Bosch, Christ's Descent into Hell — metmuseum.org/art/collection/search/435725
+  Honoré Daumier, Don Quixote and the Dead Mule — metmuseum.org/art/collection/search/436092
+  Hugo van der Goes, A Benedictine Monk — metmuseum.org/art/collection/search/436522
+  Hugo van der Goes, Portrait of an Old Man — metmuseum.org/art/collection/search/440840
+  Jacob van Ruisdael, Landscape with a Village in the Distance — metmuseum.org/art/collection/search/437545
+  Jean-Baptiste Greuze, Head of a Young Boy — metmuseum.org/art/collection/search/436588
+  Jean-Baptiste Greuze, Study of a Woman’s Head — metmuseum.org/art/collection/search/436583
+  Jean-François Millet, Retreat from the Storm — metmuseum.org/art/collection/search/438616
+  Johan Christian Dahl, Copenhagen Harbor by Moonlight — metmuseum.org/art/collection/search/439343
+  Johannes Vermeer, Study of a Young Woman — metmuseum.org/art/collection/search/437879
+  Jusepe de Ribera (called Lo Spagnoletto), The Tears of Saint Peter — metmuseum.org/art/collection/search/441971
+  Luis de Morales, The Lamentation — metmuseum.org/art/collection/search/687513
+  Matthias Stom, Old Woman Praying — metmuseum.org/art/collection/search/437757
+  Michiel Sweerts, Man Holding a Jug — metmuseum.org/art/collection/search/438407
+  Orazio Borgianni, Head of an Old Woman — metmuseum.org/art/collection/search/441024
+  Peder Balke, The North Cape by Moonlight — metmuseum.org/art/collection/search/441379
+  Peter Paul Rubens, Study of Two Heads — metmuseum.org/art/collection/search/437533
+  Pieter Jansz. Saenredam, Interior of the Sint-Pieterskerk, 's-Hertogenbosch — metmuseum.org/art/collection/search/928532
+  Rembrandt, Man with a Beard — metmuseum.org/art/collection/search/437418
+  Rembrandt, Study Head of an Old Man — metmuseum.org/art/collection/search/437421
+  Spanish (Castilian) Painter, Head of a Man — metmuseum.org/art/collection/search/437734
+  Théodore Rousseau, Sunset near Arbonne — metmuseum.org/art/collection/search/437520
+  Théodore Rousseau, The Forest in Winter at Sunset — metmuseum.org/art/collection/search/438816
+  Vasilii Grigorievich Perov, Head of a Man — metmuseum.org/art/collection/search/437270
+  Velázquez (Diego Rodríguez de Silva y Velázquez), Portrait of a Man, Possibly a Self-Portrait — metmuseum.org/art/collection/search/437874
+  Velázquez, Portrait of a Man — metmuseum.org/art/collection/search/437875
+  Vilhelm Hammershøi, Moonlight, Strandgade 30 — metmuseum.org/art/collection/search/441933
+  William James Müller, Study of a Man, Bust-Length, in Moorish Costume — metmuseum.org/art/collection/search/441371

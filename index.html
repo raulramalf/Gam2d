@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Duelo: la última plañidera</title>
-<meta name="claude:search" content="Videojuego de acción y plataformas 2D en pixel art, del género metroidvania y soulslike, en la línea de Blasphemous. La jugadora controla a una plañidera con espada que explora un pueblo andaluz bajo un eclipse, combate, para golpes, reza y derrota jefes. Tonos granate, violeta y oro, con música de guitarra. Se juega con teclado, mando o pantalla táctil.">
+<meta name="claude:search" content="Videojuego de acción y plataformas 2D con aspecto de pintura barroca sucia, del género metroidvania y soulslike, en la línea de Blasphemous. La jugadora controla a una plañidera con espada que explora un pueblo andaluz bajo un eclipse, combate, para golpes, reza y derrota jefes. Tonos granate, violeta y oro, con música de guitarra. Se juega con teclado, mando o pantalla táctil.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Grenze;font-weight:400;src:url(fonts/grenze-400.woff2);font-display:swap}
 @font-face{font-family:Grenze;font-weight:600 700;src:url(fonts/grenze-600.woff2);font-display:swap}
+@font-face{font-family:"Special Elite";src:url(fonts/special-elite.woff2);font-display:swap}
 @font-face{font-family:"Grenze Gotisch";font-weight:700;src:url(fonts/grenze-gotisch-700.woff2);font-display:swap}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -21,7 +22,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 #lag::before{content:"";width:.6em;height:.6em;background:#9cd4ee;border-radius:0 60% 60% 60%;transform:rotate(45deg);box-shadow:0 0 0 2px #0d0812}
 #crono{position:absolute;top:6.2cqw;right:max(54px,7.5cqw);font-size:max(13px,1.7cqw);color:#f4cd6c;text-shadow:0 2px 0 #0d0812;font-variant-numeric:tabular-nums}
 #logro{position:absolute;right:2cqw;bottom:9cqw;opacity:0;pointer-events:none;background:#0d0812e8;border-left:3px solid #f4cd6c;padding:.5em 1em;font-size:max(15px,2cqw);z-index:3}#logro b{color:#fbe292}#logro.on{animation:lo 5s}@keyframes lo{0%,100%{opacity:0;transform:translateX(3cqw)}8%,90%{opacity:1;transform:none}}
-.votos .caja p{margin:0}.votos canvas{width:min(44%,230px);image-rendering:pixelated;display:block;margin:0 auto}.ley{display:block;font-size:.95em}.libro canvas{width:min(46%,240px);image-rendering:pixelated;display:block;margin:0 auto}.caja em.val{color:#fbe292}
+.votos .caja p{margin:0}.votos canvas{width:44%;display:block;margin:0 auto}.ley{display:block;font-size:.95em}.libro canvas{width:46%;display:block;margin:0 auto}.caja em.val{color:#fbe292}
 #pausa{position:absolute;top:1cqw;right:1cqw;width:44px;height:44px;opacity:.75}
 #pausa::before{content:"";display:block;width:14px;height:16px;margin:auto;border:solid #f4cd6c;border-width:0 5px}
 #banner{position:absolute;inset:24% 0 auto;text-align:center;opacity:0;pointer-events:none;text-shadow:0 3px 0 #0d0812,0 0 30px #0d0812}
@@ -31,19 +32,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 #toast.on{animation:to 3s}@keyframes to{0%,100%{opacity:0}10%,80%{opacity:1}}
 #hint{position:absolute;bottom:2.2cqw;left:50%;transform:translateX(-50%);background:#0d0812d9;padding:.4em 1em;font-size:max(14px,1.9cqw);text-align:center;width:max-content;max-width:92%;pointer-events:none}
 #hint b,.tabla b{color:#fbe292}
+#reto{position:absolute;top:2.2cqw;left:50%;transform:translateX(-50%);background:#0d0812b8;padding:.2em .9em;font-size:max(13px,1.7cqw);pointer-events:none;white-space:nowrap}
+#nom{font:inherit;font-size:max(18px,2.6cqw);color:#fff1d0;background:#0d0812;border:0;border-bottom:2px solid #a86f27;padding:.3em .6em;width:min(100%,300px);text-align:center;user-select:text;-webkit-user-select:text}
 #jefe{position:absolute;bottom:4.6cqw;left:18.75cqw;font:700 max(15px,2.5cqw)/1 "Grenze Gotisch",Georgia,serif;text-shadow:0 2px 0 #0d0812}
 #menu{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#12060fcc;padding:2cqw}
 #menu.abajo{background:none;align-items:flex-end}#menu.muerte{background:#2b0410b8}#menu.relato{background:#0a060d}#menu.titulo{background:none;justify-content:flex-start;align-items:flex-end;padding:0 0 4cqw 5cqw}
-.caja{width:min(94%,520px);max-height:100%;overflow-y:auto;scrollbar-width:none;text-align:center}
-.ancho .caja{width:min(96%,660px)}
+.caja{width:min(94%,max(520px,54cqw));max-height:100%;overflow-y:auto;scrollbar-width:none;text-align:center}
+.ancho .caja{width:min(96%,max(660px,69cqw))}
 .caja h1{font-size:max(26px,5cqw);color:#fbe292}.caja p{margin:.3em 0 .6em;font-size:max(14px,1.9cqw)}
 .caja ul{list-style:none;margin:0;padding:0}
 .caja li button{width:100%;min-height:40px;padding:.28em .8em;display:grid;grid-template-columns:1fr auto;text-align:left;font-size:max(16px,2.2cqw);line-height:1.2;align-items:center}
 .caja small{grid-column:1/-1;font-size:max(13px,1.6cqw);opacity:.8}.caja em{font-style:normal;color:#9cd4ee;font-size:.85em}
 .caja button.sel{background:#8e1626;color:#fff3df}.caja [aria-disabled]{opacity:.45}
-.titulo .caja{width:min(56cqw,330px);text-align:left}
+.titulo .caja{width:min(56cqw,max(330px,34cqw));text-align:left}
 .titulo .caja li button{min-height:34px;padding-block:.1em}.logo{position:absolute;left:5cqw;top:7cqw;padding-left:.8em}.logo h1{font-size:16cqw;line-height:.8;color:#fff1d0;text-shadow:0 .04em 0 #8e1626}.logo p{margin:.5em 0 0;font-size:max(15px,2.7cqw)}
-.dialogo{width:min(96%,760px);background:#0d0812f0;border-top:3px solid #a86f27;padding:.7em 1.1em;margin-bottom:1cqw}
+.dialogo{width:min(96%,max(760px,79cqw));background:#0d0812f0;border-top:3px solid #a86f27;padding:.7em 1.1em;margin-bottom:1cqw}
 .dialogo h3{color:#fbe292;font-size:max(18px,2.7cqw)}.dialogo p{margin:.25em 0;min-height:2.8em;font-size:max(16px,2.2cqw)}
 #carta{position:absolute;inset:0;display:flex;align-items:center;gap:2cqw;padding-left:6cqw;pointer-events:none;opacity:0;text-shadow:0 3px 0 #0d0812;background:linear-gradient(90deg,#0d0812e6,#0d081299 45%,#0d081200 72%)}
 #carta.on{animation:ca 3.4s}@keyframes ca{0%{opacity:0;transform:translateX(-6cqw)}14%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateX(3cqw)}}
@@ -51,7 +54,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .dialogo.con{position:relative;padding-left:calc(23cqw + 1em)}.dialogo canvas{position:absolute;left:.4cqw;bottom:0;width:23cqw;image-rendering:pixelated}
 .sig{min-height:40px;padding:.2em 1em;background:#8e1626;color:#fff3df}.dialogo .sig{float:right}
 .relato p{max-width:26em;text-align:center;font-size:max(18px,3.1cqw);text-wrap:balance;margin:0 auto 1.2em}.relato{text-align:center}.relato div{animation:rel .9s}@keyframes rel{from{opacity:0}}
-.objeto canvas{width:max(72px,14cqw);image-rendering:pixelated;margin:0 auto}
+.objeto canvas{width:max(72px,14cqw);margin:0 auto}
 .tabla{display:grid;grid-template-columns:1fr 1fr;gap:.05em 1.2em;text-align:left}.tabla span{text-align:right}
 .mapa canvas{width:100%;height:auto;max-height:34cqw;object-fit:contain;background:#0d0812}
 #pad{display:none}
@@ -63,21 +66,45 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 #ayuda{display:none}
 @media(max-aspect-ratio:3/2){body:not(.tactil) #ayuda{display:flex;flex-wrap:wrap;justify-content:center;gap:.1em 1.3em;margin:0;padding:14px 16px;max-width:760px}#ayuda b{color:#fbe292}}
 .tactil.ui #pad{visibility:hidden}
-@media(orientation:portrait){.tactil{justify-content:flex-start}.tactil #stage{overflow:visible}.tactil #menu:not(.relato){inset:auto;top:100%;left:0;width:100%;height:calc(100vh - 56.25vw);height:calc(100dvh - 56.25vw);background:#1d0b1c;align-items:center;justify-content:center;padding:16px}.tactil #menu.relato{height:calc(100vh);height:100dvh;inset:0 0 auto}
+@media(orientation:portrait){.tactil{justify-content:flex-start}.tactil #stage{overflow:visible}.tactil #menu:not(.relato):not(.peli){inset:auto;top:100%;left:0;width:100%;height:calc(100vh - 56.25vw);height:calc(100dvh - 56.25vw);background:#1d0b1c;align-items:center;justify-content:center;padding:16px}.tactil #menu.relato{height:calc(100vh);height:100dvh;inset:0 0 auto}
 .tactil .caja,.tactil .titulo .caja{width:100%;max-width:420px}.tactil .caja li button{min-height:52px;font-size:19px}.tactil .logo{top:calc(-56.25vw + 7cqw)}.tactil .dialogo.con{padding-left:1em;padding-top:46cqw}.tactil .dialogo.con canvas{width:42cqw;top:.4em;bottom:auto}.tactil .dialogo p{font-size:19px}.tactil .mapa canvas{max-height:none}.tactil #pad{height:56vh}#stick{bottom:22%}#bot{bottom:18%}}
 @media(orientation:landscape){#stick,#bot button{opacity:.62}}
 button:focus-visible{outline:2px solid #fbe292;outline-offset:-2px}
 @media(prefers-reduced-motion:reduce){#banner.on{animation-name:to}.relato div{animation:none}}
+.cara{gap:3cqw}.cara>canvas{width:34cqw;flex:none;height:auto}.cara .caja{width:56cqw;text-align:left}
+@media(orientation:portrait){.tactil #menu.cara{flex-direction:column}.tactil .cara>canvas{width:34vw}}
+.peli#menu,.lienzo .peli#menu{background:none!important;align-items:flex-end}.cine{width:min(92%,56em);text-align:center;margin-bottom:1.2cqw;text-shadow:0 1px 3px #000,0 0 12px #000}.cine p{margin:0 0 .5em;min-height:2.8em;font-size:max(15px,2.15cqw);line-height:1.4;text-wrap:balance}.cine h3{font-size:max(17px,2.3cqw);color:#d8b964;margin-bottom:.2em}.cine div{display:flex;gap:.6em;justify-content:center}.cine .salta{min-height:40px;padding:.2em 1em;opacity:.8}.cine button{font-size:max(13px,1.6cqw)}
+/* aspecto de pintura sucia */
+#p{position:absolute;inset:0;width:100%;height:100%}
+.lienzo{background:#0b0a07;color:#dcd2b4;font-family:"Special Elite",Grenze,Georgia,serif;font-size:15px}
+.lienzo #c{image-rendering:auto}.sinp #c{filter:saturate(.62) sepia(.2) contrast(1.12)}
+.lienzo canvas{image-rendering:auto!important}
+.lienzo .caja h1,.lienzo #banner h2,.lienzo #carta h2,.lienzo .dialogo h3{color:#e6d9ac}
+.lienzo .dialogo{background:#0b0a07f5;border-top:0;box-shadow:0 0 0 1px #4a4230,0 0 3cqw #000;padding-top:1em}
+.lienzo .dialogo canvas{box-shadow:0 0 0 1px #4a4230;filter:contrast(1.06)}
+.lienzo .dialogo.con{min-height:27cqw}.lienzo .dialogo p{font-size:max(14px,1.95cqw);line-height:1.45}
+.lienzo .caja button.sel{background:#5d1712;color:#f3e8c6}.lienzo .sig{background:#5d1712;color:#f3e8c6}
+.lienzo .caja em{color:#a9b48a}.lienzo .caja em.val,.lienzo #hint b,.lienzo .tabla b{color:#d8b964}
+.lienzo .caja li button{font-size:max(15px,1.95cqw)}.lienzo .caja small{font-size:max(12px,1.45cqw)}.lienzo .caja p{font-size:max(13px,1.7cqw)}
+.lienzo #menu{background:#080705d9}.lienzo #menu.abajo,.lienzo #menu.titulo{background:none}.lienzo #menu.muerte{background:#1c0503d0}.lienzo #menu.relato{background:#080705}
+.lienzo .logo h1{color:#e9dfbf;text-shadow:0 .04em 0 #5d1712}.lienzo .relato p{font-size:max(16px,2.5cqw);line-height:1.5}
+.lienzo #hint,.lienzo #toast,.lienzo #reto{background:#0b0a07e0;font-size:max(13px,1.6cqw)}
+body:has(#menu.peli) :is(#lag,#pausa,#crono,#jefe,#hint,#reto,#toast,#banner,#carta,#pad){visibility:hidden}
+#menu.peli{background:none!important;align-items:flex-end}
 </style>
 </head>
 <body>
-<main id="stage"><canvas id="c" width="960" height="540" aria-label="Pantalla del juego"></canvas>
-<div id="lag" hidden><b>0</b></div><div id="crono" hidden></div><div id="logro" role="status"></div><div id="jefe" hidden></div><div id="hint" hidden></div><div id="toast" role="status"></div><div id="banner"></div><div id="carta"></div>
+<main id="stage"><canvas id="c" width="960" height="540" aria-label="Pantalla del juego"></canvas><canvas id="p" aria-hidden="true" hidden></canvas>
+<div id="lag" hidden><b>0</b></div><div id="crono" hidden></div><div id="logro" role="status"></div><div id="jefe" hidden></div><div id="hint" hidden></div><div id="reto" hidden></div><div id="toast" role="status"></div><div id="banner"></div><div id="carta"></div>
 <button id="pausa" aria-label="Pausa" hidden></button><div id="menu" hidden></div></main>
 <p id="ayuda"><span><b>A D</b> mover</span><span><b>Espacio</b> saltar</span><span><b>J</b> atacar</span><span><b>K</b> parar</span><span><b>L</b> rodar</span><span><b>U</b> plegaria</span><span><b>Q</b> curar</span><span><b>E</b> acción</span><span><b>M</b> mapa</span></p>
 <div id="pad"><div id="stick"><i></i></div><div id="bot"><button data-a="heal">Curar</button><button data-a="cast">Rezar</button><button data-a="use">Acción</button><button data-a="parry">Guardia</button><button data-a="dodge">Rodar</button><button data-a="atk" class="p">Tajo</button><span></span><span></span><button data-a="jump" class="p">Salto</button></div></div>
 <script src="js/px.js"></script><script src="js/hojas.js"></script>
+<script src="js/imagenes.js"></script>
 <script src="js/arte.js"></script><script src="js/world.js"></script><script src="js/progreso.js"></script><script src="js/audio.js"></script><script src="js/entities.js"></script><script src="js/acto2.js"></script>
-<script src="js/game.js"></script><script src="js/ui.js"></script><script src="js/menus.js"></script><script src="js/inicio.js"></script>
+<script src="js/nombres.js"></script>
+<script src="js/game.js"></script><script src="js/ui.js"></script><script src="js/menus.js"></script><script src="js/cine.js"></script>
+<script src="js/pintura.js"></script>
+<script src="js/inicio.js"></script>
 </body>
 </html>

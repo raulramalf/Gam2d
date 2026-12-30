@@ -1,7 +1,7 @@
 // Movimientos nuevos, enemigos, menús, tienda, teclas, partida+ y romería.
 // Uso: node pruebas/sistemas.js   (necesita playwright)
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:960,height:540}});let mal=0;p.on('pageerror',e=>{mal++;console.log('ERR',e.stack.slice(0,500))});
-await p.goto('file://'+require('path').resolve(__dirname,'../index.html'));await p.waitForTimeout(500);const ok=(n,v,x='')=>{if(!v)mal++;console.log(v?'BIEN':'MAL ',n,x)};
+await p.addInitScript(()=>{const k='duelo-opciones';localStorage.setItem(k,JSON.stringify({...JSON.parse(localStorage.getItem(k)||'{}'),pintura:0}))}); await p.goto('file://'+require('path').resolve(__dirname,'../index.html'));await p.waitForTimeout(500);const ok=(n,v,x='')=>{if(!v)mal++;console.log(v?'BIEN':'MAL ',n,x)};
 const r=await p.evaluate(()=>{window.QA=1;UI.close();const o={},S=newSave();S.voto='dolida';S.ab={tacon:1,vuelo:1,estocada:1,quejio:1};G.start(S);G.fadeV=G.fadeD=0;const P=()=>G.pl,run=(n,f)=>{for(let i=0;i<n;i++){f&&f(i);G.ui=false;G.step()}},sala=(id,x,y)=>{G.enter(id,x,y,1);G.fadeV=G.fadeD=0;In.clear();G.stop=0;G.ents=G.ents.filter(e=>!e.foe)},pon=(k,dx)=>{const e=new Foe(k,P().x+dx,P().y);G.ents.push(e);return e};
  sala('plaza',46,20);run(20);let e=pon('salinero',34);e.face=-1;const h0=e.hp;In.down('atk');run(1);In.up('atk');run(20);o.guardia=[e.hp>h0*.8,e.hp+'/'+h0];
  sala('plaza',46,20);run(20);e=pon('salinero',44);e.face=-1;P().inv=1e5;In.down('atk');run(75);const st=P().st;In.up('atk');run(20);o.cargado=[st==='carga'&&(e.hp<h0*.6||e.st==='stun'),st+' '+e.hp];

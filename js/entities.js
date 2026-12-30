@@ -30,8 +30,8 @@ class Player extends Body {
   tran(an, n, at = 0) { this.tr = { an, n, t: at * n }; }
   reset() { this.hp = this.mhp; this.du = Math.min(this.mdu, this.du ?? 0); this.ci = this.mci; }
   get sk() { return voto().sk; }
-  get mhp() { return 100 + voto().hp + G.S.up.vida * 18 + G.S.dolor * 25; } get mdu() { return 60 + G.S.up.duelo * 20; } get mci() { return 2 + G.S.up.cirio + G.S.cirio; }
-  get dmg() { return 12 * voto().dmg * (1 + G.S.up.filo * .22) * (has('hueso') ? 1.2 : 1); }
+  get mhp() { return 100 + cuantos('c') * 6 + voto().hp + G.S.up.vida * 18 + G.S.dolor * 25; } get mdu() { return 60 + G.S.up.duelo * 20; } get mci() { return 2 + G.S.up.cirio + G.S.cirio; }
+  get dmg() { return 12 * (1 + cuantos('v') * .03) * (pena('cristal') ? 1.6 : 1) * voto().dmg * (1 + G.S.up.filo * .22) * (has('hueso') ? 1.2 : 1); }
   set(s, t = 0) { this.st = s; this.t = t; this.hits = new Set(); this.done = false; this.pd = false; }
   update() {
     const I = In, S = G.S, V = voto(); this.t++; if (V.abanico && G.t % 24 === 0 && this.du < this.mdu) this.du++; if (has('savia') && G.t % 90 === 0 && this.hp > 0 && this.hp < this.mhp && this.st !== 'dead') this.hp = Math.min(this.mhp, this.hp + 1); if (this.inv > 0) this.inv--; if (this.rip > 0) this.rip--; if (this.cd > 0) this.cd--; if (this.esp > 0) this.esp--;
@@ -76,7 +76,7 @@ class Player extends Body {
     else if (st === 'land') { this.an = 'land'; this.at = 0; this.vx *= .7; if (this.t > 15) { this.set('idle'); this.tran('rise', 16, .3); } }
     else if (st === 'dodge') { this.an = 'dodge'; this.at = Math.min(.99, this.t / 27); this.vx = this.face * lerp(V.rueda ? 5.7 : 4.7, 1.8, this.t / 27); if (this.t % 3 === 0) { G.fxs.push({ k: 'ghost', t: 0, x: this.x, y: this.y, f: this.face, at: this.at }); } if (this.t > 27) { this.set('idle'); this.cd = 8; this.esp = 40; } }
     else if (st === 'parry') { this.an = 'parry'; this.at = Math.min(.99, this.t / 8); this.vx *= .7; if (this.rip && I.p.atk) { I.take('atk'); this.set('atk3', 7); } else if (this.t > (this.rip ? 18 : 25)) this.set('idle'); }
-    else if (st === 'heal') { this.an = 'heal'; this.at = Math.min(.99, this.t / 52); this.vx *= .7; if (this.t === 30) { this.ci--; const v = 42 * (1 + G.S.up.cirio * .06) * (has('mecha') ? 1.5 : 1); this.hp = Math.min(this.mhp, this.hp + v); Snd.fx('heal'); for (let i = 0; i < 26; i++) G.part(this.x + (Math.random() - .5) * 26, this.y - Math.random() * 40, 0, -.5 - Math.random(), 40, '#ffd98a', -.005); } if (this.t > 52) this.set('idle'); }
+    else if (st === 'heal') { this.an = 'heal'; this.at = Math.min(.99, this.t / 52); this.vx *= .7; if (this.t === 30) { this.ci--; const v = (30 + this.mhp * .16) * (pena('sed') ? .5 : 1) * (1 + G.S.up.cirio * .06) * (has('mecha') ? 1.5 : 1); this.hp = Math.min(this.mhp, this.hp + v); Snd.fx('heal'); for (let i = 0; i < 26; i++) G.part(this.x + (Math.random() - .5) * 26, this.y - Math.random() * 40, 0, -.5 - Math.random(), 40, '#ffd98a', -.005); } if (this.t > 52) this.set('idle'); }
     else if (st === 'cast') { this.an = 'cast'; this.at = Math.min(.99, this.t / 34); this.vx *= .7; if (!this.g) { grav = .25; this.vy *= .8; } if (this.t === 17) { this.du -= V.rezo; this.plegaria(V); } if (this.t > 34) this.set('idle'); }
     else if (st === 'quejio') { this.an = 'heal'; this.at = Math.min(.75, this.t / 50); this.vx *= .7; if (this.t === 22) { this.du -= 35; Snd.fx('scream'); G.shake = 12; for (let i = 0; i < 40; i++) G.part(this.x, this.y - 26, Math.cos(i) * 4, Math.sin(i) * 3, 26, '#fff2dc', 0); G.rings.push({ x: this.x, y: this.y - 24, r: 0, max: 130, fr: 1, sp: 5 }); this.hits = new Set(); this.strike([this.x - 125, this.y - 100, 250, 130], this.dmg * 3.2, 4); this.inv = 30; } if (this.t > 52) this.set('idle'); }
     else if (st === 'climb') { grav = 0; const c = (I.h.down ? 1 : 0) - (I.h.up ? 1 : 0); this.vy = c * 1.7; this.vx = 0; this.an = 'climb'; if (c) this.at = (this.at + .025) % 1; drop = true; const tx = Math.floor(this.x / T); if (I.p.jump) { I.take('jump'); this.vy = -4; this.set('idle'); } else if (!G.lad(tx, Math.floor((this.y - 6) / T)) || (this.g && c > 0 && this.t > 8)) this.set('idle'); if (dir) this.face = dir; }
@@ -114,7 +114,7 @@ class Player extends Body {
     if (this.inv > 0 || this.sp || ['dead', 'exec', 'pray'].includes(this.st) || (this.st === 'dodge' && this.t < 23)) return false;
     const front = Math.sign(sx - this.x) === this.face || Math.abs(sx - this.x) < 12;
     if (this.st === 'parry' && !o.un && front && this.t < voto().par + (has('parpado') ? 7 : 0)) { Snd.fx('parry'); G.stop = 12; G.shake = 6; this.rip = 45; this.inv = 24; this.t = 6; this.du = Math.min(this.mdu, this.du + 8); G.spark(this.x + this.face * 14, this.y - 28, 26); G.fxs.push({ k: 'flash', t: 0, x: this.x + this.face * 14, y: this.y - 28 }); o.src?.parried?.(); G.S.paradas = (G.S.paradas || 0) + 1; if (G.S.paradas >= 25) logro('parada'); if (has('badajo')) { G.rings.push({ x: this.x, y: this.y - 24, r: 0, max: 80, fr: 1, sp: 5 }); Snd.fx('bell2'); this.hits = new Set(); const r = this.rip; this.rip = 0; this.strike([this.x - 78, this.y - 80, 156, 90], this.dmg * .8, 2); this.rip = r; G.stop = 12; } return 'parry'; }
-    d *= dif()[2] * (1 + (G.S.ronda || 0) * .25); if (has('acacia')) d *= .8; this.hp -= d; Snd.fx('hurt'); G.stop = 6; G.shake = 7; G.blood(this.x, this.y - 24, 18, Math.sign(this.x - sx)); if (this.hp <= 0) { this.die(); return true; }
+    d *= 1.12 * (1 + .16 * G.nv) * (pena('cristal') ? 1.6 : 1) * dif()[2] * (1 + (G.S.ronda || 0) * .25); if (has('acacia')) d *= .8; this.hp -= d; Snd.fx('hurt'); G.stop = 6; G.shake = 7; G.blood(this.x, this.y - 24, 18, Math.sign(this.x - sx)); if (this.hp <= 0) { this.die(); return true; }
     if (voto().firme && d < 22 && /^(atk|up|air|carga|tajo)/.test(this.st)) { this.inv = 34; return true; }
     this.inv = 58; this.set('hurt'); this.face = Math.sign(sx - this.x) || this.face; this.vx = -this.face * 2.6; this.vy = -2.6; G.zoomT = 1; return true;
   }
@@ -123,29 +123,29 @@ class Player extends Body {
 }
 
 const FO = {
-  cirial: { hp: 44, w: 16, h: 40, sp: .55, see: 140, rng: 48, wind: 36, atk: 30, cd: 46, dmg: 16, box: [0, -52, 24, 50], tears: 16, lunge: 4.2 },
-  flag: { hp: 34, w: 14, h: 36, sp: 1.25, see: 170, rng: 66, wind: 28, atk: 28, cd: 40, dmg: 14, box: [0, -46, 24, 44], tears: 15, lunge: 4.4 },
-  exhu: { hp: 38, w: 14, h: 36, sp: .7, see: 130, rng: 38, wind: 26, atk: 26, cd: 34, dmg: 15, box: [0, -44, 20, 42], tears: 14, rise: 1, lunge: 3.4 },
-  costal: { hp: 120, w: 26, h: 52, sp: .5, see: 160, rng: 60, wind: 50, atk: 36, cd: 60, dmg: 27, box: [0, -58, 26, 56], tears: 48, poise: 50, wave: 1, heavy: 1, lunge: 3 },
+  cirial: { hp: 44, w: 16, h: 40, sp: .55, see: 140, rng: 58, wind: 36, atk: 30, cd: 46, dmg: 16, box: [0, -50, 40, 48], tears: 16, lunge: 4.2 },
+  flag: { hp: 34, w: 14, h: 36, sp: 1.25, see: 170, rng: 72, wind: 28, atk: 28, cd: 40, dmg: 14, box: [0, -48, 38, 46], tears: 15, lunge: 4.4 },
+  exhu: { hp: 38, w: 14, h: 36, sp: .7, see: 130, rng: 38, wind: 26, atk: 26, cd: 34, dmg: 15, box: [0, -46, 28, 44], tears: 14, rise: 1, lunge: 3.4 },
+  costal: { hp: 120, w: 26, h: 52, sp: .5, see: 160, rng: 60, wind: 50, atk: 36, cd: 60, dmg: 27, box: [0, -62, 46, 60], tears: 48, poise: 50, wave: 1, heavy: 1, lunge: 3 },
   beata: { hp: 30, w: 16, h: 36, sp: .6, see: 210, rng: 190, wind: 46, atk: 24, cd: 84, dmg: 13, tears: 20, cast: 1, im: 'bola' },
   quer: { hp: 20, w: 18, h: 18, sp: 1, see: 170, rng: 120, wind: 26, atk: 46, cd: 70, dmg: 12, tears: 12, fly: 1, scale: .5 },
-  galgo: { hp: 26, w: 30, h: 26, sp: 2.3, see: 210, rng: 96, wind: 24, atk: 30, cd: 52, dmg: 13, box: [-6, -34, 36, 32], tears: 14, lunge: 5.4, salto: 3.1, larga: 1 },
+  galgo: { hp: 26, w: 30, h: 26, sp: 2.3, see: 210, rng: 96, wind: 24, atk: 30, cd: 52, dmg: 13, box: [-6, -34, 46, 32], tears: 14, lunge: 5.4, salto: 3.1, larga: 1 },
   salinero: { hp: 62, w: 18, h: 40, sp: .5, see: 230, rng: 190, wind: 44, atk: 26, cd: 80, dmg: 14, tears: 26, guard: 1, cast: 1, bala: 1 },
   tambor: { hp: 36, w: 16, h: 36, sp: .5, see: 220, rng: 150, wind: 34, atk: 30, cd: 96, dmg: 10, tears: 24, beat: 1 },
-  huesudo: { hp: 34, w: 16, h: 38, sp: .8, see: 150, rng: 40, wind: 26, atk: 24, cd: 40, dmg: 15, box: [0, -40, 26, 38], tears: 18, rise: 1, lunge: 3.2 },
-  gata: { hp: 40, w: 34, h: 26, sp: 2.4, see: 220, rng: 110, wind: 22, atk: 32, cd: 48, dmg: 16, box: [-6, -36, 44, 32], tears: 22, lunge: 5.8, salto: 3.4, larga: 1 },
+  huesudo: { hp: 34, w: 16, h: 38, sp: .8, see: 150, rng: 54, wind: 28, atk: 24, cd: 40, dmg: 15, box: [0, -46, 40, 44], tears: 18, rise: 1, lunge: 3.2 },
+  gata: { hp: 40, w: 34, h: 26, sp: 2.4, see: 220, rng: 110, wind: 22, atk: 32, cd: 48, dmg: 16, box: [-6, -32, 32, 30], tears: 22, lunge: 5.8, salto: 3.4, larga: 1 },
   anima: { hp: 30, w: 18, h: 40, sp: 1.1, see: 200, rng: 130, wind: 32, atk: 44, cd: 66, dmg: 15, tears: 20, fly: 1, alto: 44 },
   ardido: { hp: 22, w: 16, h: 40, sp: 1.9, see: 230, rng: 36, wind: 16, atk: 22, cd: 30, dmg: 13, box: [0, -44, 26, 42], tears: 18, lunge: 3, explota: 1 },
   hereje: { hp: 48, w: 20, h: 44, sp: .5, see: 240, rng: 220, wind: 44, atk: 26, cd: 78, dmg: 15, tears: 30, cast: 1, im: 'bola' },
-  yegua: { hp: 110, w: 60, h: 54, sp: 1.2, see: 280, rng: 200, wind: 44, atk: 62, cd: 76, dmg: 24, box: [-24, -70, 80, 66], tears: 60, lunge: 6.4, larga: 1, poise: 70, embiste: 1 },
+  yegua: { hp: 110, w: 60, h: 54, sp: 1.2, see: 280, rng: 200, wind: 44, atk: 62, cd: 76, dmg: 24, box: [-24, -70, 68, 66], tears: 60, lunge: 6.4, larga: 1, poise: 70, embiste: 1 },
   demonio: { hp: 760, w: 44, h: 92, tears: 800, dmg: 24, boss: 'El Acreedor', poise: 1e9 },
   novia: { hp: 455, w: 40, h: 104, tears: 620, dmg: 22, boss: 'Inés, la Novia Ahogada', poise: 1e9, scale: 1.1 },
-  cargador: { sk: 'cargador', hp: 255, w: 38, h: 84, sp: .8, see: 400, rng: 78, wind: 40, atk: 34, cd: 34, dmg: 26, box: [0, -108, 40, 106], tears: 260, poise: 120, wave: 2, heavy: 1, scale: 1.7, boss: 'Lázaro, el Cargador de Lápidas', lunge: 3.6 },
+  cargador: { sk: 'cargador', hp: 255, w: 38, h: 84, sp: .8, see: 400, rng: 78, wind: 40, atk: 34, cd: 34, dmg: 26, box: [0, -108, 74, 106], tears: 260, poise: 120, wave: 2, heavy: 1, boss: 'Lázaro, el Cargador de Lápidas', lunge: 3.6 },
   madre: { hp: 365, w: 42, h: 96, tears: 420, dmg: 20, boss: 'Madre de los Siete Puñales', poise: 1e9, scale: 1.35 },
   campanero: { sk: 'camp', hp: 600, w: 40, h: 112, sp: 1, tears: 900, dmg: 26, boss: 'Froilán, el Campanero Sordo', poise: 1e9, scale: 1.15 }
 };
 class Foe extends Body {
-  constructor(k, x, y) { const D = FO[k]; super(x, y, D.w, D.h); this.D = D; this.k = k; this.sk = D.sk || k; this.foe = true; this.hp = this.mhp = Math.round(D.hp * dif()[3] * (1 + (G.S.ronda || 0) * .4)); this.st = 'idle'; this.an = 'idle'; this.at = Math.random(); this.cd = 30; this.ps = 0; this.fl = 0; this.hx = x; this.hy = y; this.face = -1; this.awake = !D.boss; this.dan = Math.random() < .5 ? 'dead' : 'deadB'; if (D.rise) { this.st = 'bury'; } }
+  constructor(k, x, y) { const D = FO[k]; super(x, y, D.w, D.h); this.D = D; this.k = k; this.sk = D.sk || k; this.foe = true; this.hp = this.mhp = Math.round(D.hp * (D.boss ? 1 + .22 * G.nv : 1.2 * (1 + .3 * G.nv)) * (pena('rezo') && !D.boss ? 1.25 : 1) * dif()[3] * (1 + (G.S.ronda || 0) * .4)); this.st = 'idle'; this.an = 'idle'; this.at = Math.random(); this.cd = 30; this.ps = 0; this.fl = 0; this.hx = x; this.hy = y; this.face = -1; this.awake = !D.boss; this.dan = Math.random() < .5 ? 'dead' : 'deadB'; if (D.rise) { this.st = 'bury'; } }
   set(s, t = 0) { this.st = s; this.t = t; this.did = false; }
   get stunned() { return this.st === 'stun' && !this.D.boss && !this.locked; }
   // la caja en la que recibe golpes cubre lo que se ve, cabeza incluida; la de chocar con el mundo sigue siendo menor
@@ -153,13 +153,13 @@ class Foe extends Body {
   damage(d, dir, kb, br) {
     if (this.st === 'bury' || this.nada) return;
     if (this.st === 'guardia' && dir === -this.face) { this.fl = 3; G.spark(this.x + this.face * 20, this.y - 50, 16); Snd.fx('parry'); G.stop = 8; this.set('aspa', 14); return; }
-    if (this.D.guard && dir === -this.face && ['idle', 'cubre', 'wind'].includes(this.st) && !br && !G.pl.rip && !['tajo', 'plunge', 'quejio'].includes(G.pl.st)) { this.hp = Math.max(1, this.hp - d * .12); this.fl = 3; G.spark(this.x + this.face * 10, this.y - 26, 9); Snd.fx('stone'); this.awake = true; if (this.st !== 'wind') { this.set('cubre'); this.gu = (this.gu || 0) + 1; } G.pl.vx = -G.pl.face * 1.8; return; } if (this.st === 'stun' && this.D.boss) d *= 1.5; this.hp -= d; this.fl = 6; this.ps += d; G.blood(this.x, this.y - this.h * .6, 9, dir, { exhu: '#e8ddb8', quer: '#ffb545', tambor: '#7ed957', beata: '#4fc3ff' }[this.k] || null);
+    if (this.D.guard && dir === -this.face && ['idle', 'cubre', 'wind'].includes(this.st) && !br && !G.pl.rip && !['tajo', 'plunge', 'quejio'].includes(G.pl.st)) { this.hp = Math.max(1, this.hp - d * .12); this.fl = 3; G.spark(this.x + this.face * 10, this.y - 26, 9); Snd.fx('stone'); this.awake = true; if (this.st !== 'wind') { this.set('cubre'); this.gu = (this.gu || 0) + 1; } G.pl.vx = -G.pl.face * 1.8; return; } if (this.st === 'stun' && this.D.boss) d *= 1.5; this.hp -= d; if (pena('sangre')) G.pl.hp = Math.min(G.pl.mhp, G.pl.hp + 2 + G.nv * .4); this.fl = 6; this.ps += d; G.blood(this.x, this.y - this.h * .6, 9, dir, { exhu: '#e8ddb8', quer: '#ffb545', tambor: '#7ed957', beata: '#4fc3ff' }[this.k] || null);
     if (this.hp <= 0) { if (!this.D.boss && !this.D.fly && !this.spent && Math.random() < .3) { this.hp = 1; this.spent = true; this.set('stun'); return; } return this.kill(); }
     if (this.D.boss) return; this.awake = true; if (this.ps >= (this.D.poise || 1) && this.st !== 'stun' && !(this.st === 'atk' && !this.D.fly)) { this.ps = 0; this.set('hurt'); this.vx = dir * kb; if (this.D.fly) this.vy = -1.5; }
   }
   parried() { if (this.D.boss) { this.set('stun'); this.stT = 105; } else { this.vx = -this.face * 2; this.set('stun'); this.stT = 130; } }
   kill(exec) {
-    this.hp = 0; this.locked = false; if (exec) this.dan = 'deadB'; this.set('dead'); this.vx *= .5; const D = this.D, n = Math.round(D.tears * (exec ? 1.5 : 1) * (has('diente') ? 1.4 : 1)); const o = Math.min(16, 3 + n / 12 | 0); for (let i = 0; i < o; i++) G.orbs.push({ x: this.x, y: this.y - this.h * .5, vx: (Math.random() - .5) * 5, vy: -Math.random() * 4 - 1, t: 0, v: n / o });
+    this.hp = 0; this.locked = false; if (exec) this.dan = 'deadB'; this.set('dead'); this.vx *= .5; const D = this.D, n = Math.round(D.tears * (1 + .3 * G.nv) * (exec ? 1.5 : 1) * (has('diente') ? 1.4 : 1)); const o = Math.min(16, 3 + n / 12 | 0); for (let i = 0; i < o; i++) G.orbs.push({ x: this.x, y: this.y - this.h * .5, vx: (Math.random() - .5) * 5, vy: -Math.random() * 4 - 1, t: 0, v: n / o });
     if (D.explota) G.shots.push({ k: 'pilar', im: 'bomba', x: this.x, y: this.y, vx: 0, vy: 0, w: 44, h: 36, dmg: 16, t: 0, wait: 22, life: 26, un: 1 });
     if (D.boss) { G.bossDead(this); } G.S.kills++; (G.S.libro ||= {})[this.k] = (G.S.libro[this.k] || 0) + 1; if (has('ceniza')) G.pl.hp = Math.min(G.pl.mhp, G.pl.hp + 4);
   }
@@ -253,7 +253,7 @@ class Foe extends Body {
   draw(g) {
     if (this.marca) { g.fillStyle = (G.t >> 2) & 1 ? '#e34a3a' : '#8d1526'; g.fillRect(this.x - 40, 15 * T - 2, 80, 2); g.globalAlpha = .13; g.fillRect(this.x - 30, 0, 60, 15 * T); g.globalAlpha = 1; }
     if (this.hund > 0) { if (this.hund >= 1) { g.fillStyle = (G.t >> 2) & 1 ? '#f2fff6' : '#63bdb0'; const r = 20 + Math.sin(G.t * .3) * 5; g.fillRect(this.x - r, this.y - 2, r * 2, 2); g.fillRect(this.x - r * .6, this.y + 3, r * 1.2, 1); return; } g.save(); g.beginPath(); g.rect(this.x - 170, this.y - 220, 340, 221); g.clip(); const h = this.hund; this.hund = 0; g.translate(0, h * 140); this.draw(g); this.hund = h; g.restore(); return; }
-    if (this.st === 'bury') return;
+    if (this.st === 'bury') return; if (this.k === 'ardido' && this.st !== 'dead' && G.t % 2 === 0) G.part(this.x + (Math.random() - .5) * 14, this.y - 20 - Math.random() * 30, (Math.random() - .5) * .4, -.9, 22, ['#ffd070', '#e8963a', '#c0432c'][G.t % 3], 0);
     const D = this.D, a = this.st === 'dead' ? clamp(1.6 - this.t / (D.boss ? 75 : 40), 0, 1) : 1, y = this.y + 1 , ti = this.fl > 2 ? '#fff2dc' : null, fr = frame(this.sk, this.an, this.at), sx = this.st === 'wind' && this.t > D.wind - 9 ? (this.t & 1) : 0;
     if (D.scale) { g.save(); g.translate(Math.round(this.x), Math.round(y)); g.scale(D.scale, D.scale); drawFrame(g, fr, 0, 0, this.face, ti, a); g.restore(); } else drawFrame(g, fr, this.x + sx, y, this.face, ti, a);
     if (this.stunned && (this.t >> 3) & 1) { g.fillStyle = '#ee5b48'; g.fillRect(this.x - 1 | 0, this.y - this.h - 14 | 0, 3, 7); g.fillRect(this.x - 3 | 0, this.y - this.h - 12 | 0, 7, 2); }
@@ -262,10 +262,10 @@ class Foe extends Body {
 // ───── Proyectiles
 // Piezas de los packs para cada proyectil: icono girado, cristal, columna de fuego, estela o campana
 const shotArt = {}, shotSprite = k => shotArt[k] ||= (() => {
-  const c = mkCanvas(96, 144), g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.scale(2, 2);
-  const gira = (n, a, e = 1) => { g.save(); g.translate(24, 24); g.rotate(a * RAD); g.scale(e, e); g.drawImage(icono(n), -17, -17); g.restore(); };
-  if (k === 'daga') gira('daga', 135, .8); if (k === 'lagrima') { g.translate(24, 24); g.drawImage(icono('gema'), -17, -17); } if (k === 'bronce') pinta(g, 'campana', 0, 0, 70, 70, 7, 6, 35, 35);
-  if (k === 'pilar') { const e = pieza(PIEZAS.columna, 0); g.drawImage(e.c, 0, 0, e.w * 2, e.h * 2, 7, 4, 34, 68); } if (k === 'sal') { pinta(g, 'sa_cosas', 0, 2, 25, 25, 4, 32, 40, 40); pinta(g, 'sa_cosas', 26, 7, 26, 20, 2, 52, 26, 20); }
+  const c = mkCanvas(96, 144), g = c.getContext('2d'); g.scale(2, 2);
+  const gira = (n, a, e = 1) => { g.save(); g.translate(24, 24); g.rotate(a * RAD); g.scale(e, e); g.drawImage(icono(n), -17, -17, 34, 34); g.restore(); };
+  if (k === 'daga') gira('daga', 135, .8); if (k === 'lagrima') { g.translate(24, 24); g.drawImage(icono('gema'), -17, -17, 34, 34); } if (k === 'bronce') pinta(g, 'campana', 0, 0, 70, 70, 7, 6, 35, 35);
+  if (k === 'pilar') { const e = pieza(PIEZAS.columna, 0); g.drawImage(e.c, 7, 4, 34, 68); } if (k === 'sal') { pinta(g, 'sa_cosas', 0, 2, 25, 25, 4, 32, 40, 40); pinta(g, 'sa_cosas', 26, 7, 26, 20, 2, 52, 26, 20); }
   if (k === 'ancla') { const e = pieza(PIEZAS.craneo, 0); g.translate(48, 0); g.scale(-1, 1); g.drawImage(e.c, 6, 0, 34, 46); }
   if (k === 'onda' || k === 'ola') pinta(g, 'destellos', 4 * 64, (k === 'ola' ? 4 : 1) * 76, 63, 75, -14, 14, 63, 75); if (k === 'hoz') { g.translate(24, 24); pinta(g, 'destellos', 2 * 64, 1 * 76, 63, 75, -23, -27, 46, 55); } if (k === 'saeta') { g.translate(24, 24); g.rotate(45 * RAD); pinta(g, 'destellos', 2 * 64, 5 * 76, 63, 75, -31, -37, 63, 75); }
   return c;
