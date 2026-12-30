@@ -1,0 +1,39 @@
+# Duelo: la última plañidera
+
+Videojuego de acción y exploración 2D (metroidvania con combate exigente) hecho desde cero en JavaScript y Canvas, sin motor ni recursos externos: el pixel art, las animaciones, la música y los efectos se generan por código.
+
+## Jugar
+
+Abre `index.html` en el navegador. No hay que instalar ni compilar nada.
+
+| Acción | Teclado | Mando |
+| --- | --- | --- |
+| Moverse | A D o flechas | Cruceta o stick |
+| Saltar | Espacio, Z | A |
+| Atacar (tres golpes) | J, X | X |
+| Parar un golpe | K, V | L1, R1 |
+| Rodar | L, C, Mayús | B, R2 |
+| Plegaria | U, B | L3, R3 |
+| Curar | Q, F | L2 |
+| Hablar, recoger, rematar | E | Y |
+| Mapa y pausa | M, Esc | Select, Start |
+
+En móvil aparecen controles táctiles. La partida se guarda en el navegador.
+
+## Código
+
+| Archivo | Contenido |
+| --- | --- |
+| `js/px.js` | Rasterizador de pixel art con luz por píxel |
+| `js/figuras.js` | Personajes articulados, poses, mezcla de animaciones y tela con física |
+| `js/retratos.js` | Retratos de diálogos y jefes |
+| `js/art.js` | Fondos con paralaje, sillería y atrezo |
+| `js/world.js` | Mapa: salas, enemigos, objetos y salidas |
+| `js/entities.js` | Física, protagonista, enemigos, jefes y proyectiles |
+| `js/audio.js` | Música y efectos sintetizados |
+| `js/game.js` | Bucle, cámara, iluminación y progreso |
+| `js/ui.js` | Menús, diálogos, entrada y arranque |
+
+Para añadir una sala, copia una entrada de `ROOMS` en `js/world.js` y ejecuta `node pruebas/recorrido.js`, que comprueba que todo se puede alcanzar.
+
+Tipografías Grenze y Grenze Gotisch, con licencia SIL Open Font (`fonts/OFL.txt`).
