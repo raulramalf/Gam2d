@@ -48,6 +48,8 @@ class Px {
   rim(m = .5, R = 255, Gc = 170, B = 130) { const { w, h, d } = this, o = d.slice(); for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x, c = d[i]; if (c && (!d[i + 1] || !d[i - w]) && d[i - 1]) { const k = d[i + 1] ? m * .5 : m; o[i] = (0xff000000 | lerp(c >> 16 & 255, B, k) << 16 | lerp(c >> 8 & 255, Gc, k) << 8 | lerp(c & 255, R, k)) >>> 0; } } this.d = o; return this; }
   canvas() { const c = mkCanvas(this.w, this.h); c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(this.d.buffer), this.w, this.h), 0, 0); return c; }
 }
+// Arco de herradura con dovelas alternas
+const herradura = (P, cx, cy, r, g, a, b, k = 11) => { for (let y = Math.floor(cy - r - g); y <= cy + r * .62; y++) for (let x = Math.floor(cx - r - g); x <= cx + r + g; x++) { const dx = x + .5 - cx, dy = y + .5 - cy, d = Math.hypot(dx, dy); if (d < r || d > r + g) continue; const t = (Math.atan2(dy, dx) + Math.PI * 1.5) / TAU * k * 2.6; const j = Math.abs(t - Math.round(t)) < .04 ? -.3 : 0; P.sh(x, y, Math.floor(t) & 1 ? a : b, .75 - dx / r * .2 - dy / r * .15 + j + (d > r + g - 1.5 ? .15 : 0)); } };
 const quad = (a, b, c, n = 8) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [u * u * a[0] + 2 * u * t * b[0] + t * t * c[0], u * u * a[1] + 2 * u * t * b[1] + t * t * c[1]]; });
 // Arco apuntado: x centro, y base
 const ojiva = (x, y, w, h) => [[x - w / 2, y], ...quad([x - w / 2, y - h * .55], [x - w / 2, y - h * .85], [x, y - h]), ...quad([x, y - h], [x + w / 2, y - h * .85], [x + w / 2, y - h * .55]), [x + w / 2, y]];
