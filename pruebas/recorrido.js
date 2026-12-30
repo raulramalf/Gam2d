@@ -1,5 +1,5 @@
 // Recorre cada sala con la física real y avisa de lo que no se puede alcanzar.
-// Uso: node pruebas/recorrido.js   (necesita playwright)
+// Uso: node pruebas/recorrido.js [salas]   (necesita playwright)
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();p.on('pageerror',e=>console.log(e.message));
 await p.goto('file://'+require('path').resolve(__dirname,'../index.html'));await p.waitForTimeout(500);
 const run=(id,x,y,ab)=>p.evaluate(([id,x,y,ab])=>{window.QA=1;UI.close();G.state='test';const S=newSave();S.ab=ab;if(ab.roto)S.flags['roto:osario']=1;G.S=S;G.cache={};G.pl=new Player();const o=bakeRoom;window.__b=1;G.room=buildRoom(id);const R=G.room;if(ab.roto)R.tiles=R.tiles.map(v=>v===5?0:v);R.x=ROOMS[id].x;G.ents=[];G.shots=[];G.rings=[];G.t=1;const P=G.pl;
@@ -10,7 +10,12 @@ const run=(id,x,y,ab)=>p.evaluate(([id,x,y,ab])=>{window.QA=1;UI.close();G.state
  set([x*16,y*16,0,0,true,7,!!ab.tacon,'idle',0,1]);const seen=new Set([key()]),q=[snapS()],cells=new Set(),ex=new Set();let h=0;
  while(h<q.length&&h<260000){const s=q[h++];for(const a of A)for(const press of a.jump?[1,0]:[0]){set(s);In.h={...a};In.p={};if(press)In.p.jump=8;spiked=false;let ok=true;for(let i=0;i<7&&ok;i++){G.t=1;P.update();if(spiked||P.y>R.h*16+60)ok=false;const px=P.x,py=P.y-16;for(const e of R.x)if(px>=e[0]*16-1&&px<=(e[0]+e[2])*16+1&&py>=e[1]*16&&py<=(e[1]+e[3])*16)ex.add(e[4]);if(P.g)cells.add((P.x/16|0)+','+Math.round(P.y/16));}if(!ok)continue;const k=key();if(!seen.has(k)){seen.add(k);q.push(snapS())}}}
  const near=(X,Y)=>{for(let d=-2;d<=2;d++)if(cells.has((X+d|0)+','+Y))return true;return false};Snd.fx=fx;
- return id+' '+JSON.stringify(ab)+' estados '+q.length+' | salidas: '+[...ex]+' de '+R.x.map(e=>e[4])+' | NO alcanza: '+(R.e.filter(e=>!FO[e[0]]&&!near(e[1],e[2])).map(e=>e[0]+'@'+e[1]+','+e[2]+(e[3]?':'+e[3]:'')).join(' ')||'nada');},[id,x,y,ab]);
+ return{id,ex:[...ex],no:R.e.filter(e=>!FO[e[0]]&&!near(e[1],e[2])).map(e=>e[0]+(e[3]?':'+e[3]:'')+'@'+e[1])};},[id,x,y,ab]);
+// Orden de la historia: [sala, x, y, habilidades, salidas obligatorias, lo que debe quedar fuera de alcance]
 const N={},D={tacon:1},DR={tacon:1,roto:1};
-for(const a of [['camino',5,15,N],['plaza',2,20,N],['plaza',2,20,D],['calle',2,22,N],['calle',2,22,D],['calle',89,22,N],['ermita',2,15,N],['osario',38,5,N],['osario',38,5,D],['osario',38,5,DR],['cripta',2,15,N],['cripta',2,15,D],['cripta',60,15,D],['luto',6,5,D],['nave',4,22,D],['torre',2,66,D],['torre',20,12,D]])console.log(await run(...a));
-await b.close()})()
+const CASOS=[['camino',5,15,N,['plaza'],[]],['plaza',2,20,N,['camino','calle','osario'],['item:dolor@17']],['plaza',2,20,D,['calle','osario'],[]],
+['calle',2,22,N,['plaza','ermita'],['item:cuenta:diente@65']],['calle',89,22,N,['plaza'],['item:cuenta:diente@65']],['calle',2,22,D,['ermita'],[]],['ermita',2,15,N,['calle'],[]],
+['osario',38,5,N,['plaza','cripta'],['item:cuenta:acacia@5']],['osario',38,5,DR,['plaza','cripta','luto'],[]],['osario',80,32,D,['plaza'],[]],['cripta',2,15,D,['osario'],[]],['cripta',60,15,D,['osario'],[]],['luto',6,5,D,['osario'],[]],
+['nave',4,22,D,['torre'],[]],['nave',93,22,D,['torre'],[]],['torre',2,66,D,['nave'],[]],['torre',20,12,D,['nave'],[]]];
+let mal=0;for(const [id,x,y,ab,sal,fuera] of CASOS.filter(c=>!process.argv[2]||process.argv.slice(2).includes(c[0]))){const r=await run(id,x,y,ab),f=sal.filter(q=>!r.ex.includes(q)),n=r.no.filter(q=>!fuera.includes(q)),l=fuera.filter(q=>!r.no.includes(q)),ok=!f.length&&!n.length&&!l.length;if(!ok)mal++;console.log(ok?'BIEN ':'MAL  ',id,x+','+y,JSON.stringify(ab),f.length?'salidas inaccesibles: '+f:'',n.length?'fuera de alcance: '+n:'',l.length?'accesible antes de tiempo: '+l:'');}
+await b.close();process.exit(mal?1:0)})()
